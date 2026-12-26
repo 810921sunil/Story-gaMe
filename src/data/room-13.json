@@ -1,0 +1,264 @@
+{
+  "id": "room-13",
+  "title": "Room 13 — Darwaze Ke Peechhe",
+  "title_hi": "रूम 13 — दरवाज़े के पीछे",
+  "summary": "A camera shows a thirteenth room that is not there. At 1:13 AM, something inside starts calling Naina by name.",
+  "summary_hi": "कैमरे में तेरहवाँ कमरा दिखता है, जबकि वहाँ दीवार है। रात 1:13 पर अंदर से कोई नैना को पुकारता है।",
+  "callerName": "Room 13",
+  "hook": "Pahadon mein ek band kamra. Raat ke 1:13.",
+  "hook_hi": "पहाड़ों में एक बंद कमरा। रात के 1:13 बजे।",
+  "opening": "scene",
+  "start": "scene1",
+  "characters": [
+    { "id": "naina", "name": "Naina", "name_hi": "नैना", "role": "Travel vlogger" },
+    { "id": "raghav", "name": "Raghav", "name_hi": "राघव", "role": "Guesthouse caretaker" },
+    { "id": "ishaan", "name": "Ishaan", "name_hi": "ईशान", "role": "Naina's friend and sound recordist" }
+  ],
+  "tags": [
+    { "id": "ishaanTrust", "name": "Ishaan trust", "name_hi": "ईशान पर भरोसा", "start": 0 },
+    { "id": "raghavTrust", "name": "Raghav trust", "name_hi": "राघव पर भरोसा", "start": 0 },
+    { "id": "curiosity", "name": "Curiosity", "name_hi": "जिज्ञासा", "start": 0 },
+    { "id": "evidenceBackup", "name": "Backup made", "name_hi": "बैकअप बनाया", "start": false },
+    { "id": "doorOpened", "name": "Door opened", "name_hi": "दरवाज़ा खोला", "start": false },
+    { "id": "evidenceRecorded", "name": "Voice recorded", "name_hi": "आवाज़ रिकॉर्ड की", "start": false },
+    { "id": "registerErased", "name": "Name erased", "name_hi": "नाम मिटाया", "start": false }
+  ],
+  "scenes": {
+    "scene1": {
+      "part": 1,
+      "title": "Aakhri Guest",
+      "title_hi": "आख़िरी मेहमान",
+      "mood": "horror-rain",
+      "speaker": "Naina",
+      "text": "Raat hai aur tez baarish ho rahi hai. Naina aur Ishaan ki gaadi pahadi sadak par kharab ho jaati hai. Door ek guesthouse ki light jalti dikhti hai. Andar caretaker Raghav unka welcome karta hai.\n\nGuesthouse mein 12 kamre hain. Raghav chaabi dete waqt kehta hai: \"Upar ka corridor raat ko band rehta hai.\"\n\nJab teeno neeche aate hain, Naina ke camera monitor mein unke peeche ek band darwaza dikhta hai—Room 13. Asli corridor mein wahan sirf deewar hai.",
+      "text_hi": "रात है और तेज़ बारिश हो रही है। नैना और ईशान की गाड़ी पहाड़ी सड़क पर ख़राब हो जाती है। दूर एक गेस्टहाउस की लाइट जलती दिखती है। अंदर केयरटेकर राघव उनका स्वागत करता है।\n\nगेस्टहाउस में 12 कमरे हैं। चाबी देते हुए राघव कहता है: \"ऊपर का कॉरिडोर रात को बंद रहता है।\"\n\nजब तीनों नीचे आते हैं, नैना के कैमरा मॉनिटर में उनके पीछे एक बंद दरवाज़ा दिखता है—रूम 13। असली कॉरिडोर में वहाँ सिर्फ़ दीवार है।",
+      "next": "scene2"
+    },
+    "scene2": {
+      "part": 1,
+      "title": "Recording Mein Awaaz",
+      "title_hi": "रिकॉर्डिंग में आवाज़",
+      "mood": "horror-recording",
+      "speaker": "Ishaan",
+      "text": "Naina aur Ishaan apne kamre mein camera footage dekhte hain. Ishaan recording mein dheemi awaaz sunta hai: \"Darwaza kholo.\"\n\nNaina kehti hai ki shoot karte waqt usne koi awaaz nahi suni thi. Ishaan screen se nazar nahi hataata.",
+      "text_hi": "नैना और ईशान अपने कमरे में कैमरे की फ़ुटेज देखते हैं। ईशान को रिकॉर्डिंग में धीमी आवाज़ सुनाई देती है: \"दरवाज़ा खोलो।\"\n\nनैना कहती है कि शूट करते समय उसने कोई आवाज़ नहीं सुनी थी। ईशान की नज़र स्क्रीन से नहीं हटती।",
+      "choices": [
+        { "label": "Recording delete kar dete hain.", "label_hi": "रिकॉर्डिंग डिलीट कर देते हैं।", "next": "scene3", "effects": { "ishaanTrust": 1, "evidenceBackup": false } },
+        { "label": "Iska backup banao.", "label_hi": "इसका बैकअप बनाओ।", "next": "scene3", "effects": { "curiosity": 1, "evidenceBackup": true, "ishaanTrust": -1 } }
+      ]
+    },
+    "scene3": {
+      "part": 1,
+      "title": "Caretaker ki Warning",
+      "title_hi": "केयरटेकर की चेतावनी",
+      "mood": "horror-lobby",
+      "speaker": "Raghav",
+      "text": "Neeche lobby mein ghadi 1:13 par ruk jaati hai. Raghav use dekhkar ghabraata hai, phir kehta hai: \"Subah tak upar mat jaana.\"\n\nIshaan Room 13 ke baare mein poochta hai. Raghav sawaal taal deta hai. Naina notice karti hai ki uske paas ek purani master key hai.",
+      "text_hi": "नीचे लॉबी में घड़ी 1:13 पर रुक जाती है। राघव उसे देखकर घबरा जाता है, फिर कहता है: \"सुबह तक ऊपर मत जाना।\"\n\nईशान रूम 13 के बारे में पूछता है। राघव सवाल टाल देता है। नैना देखती है कि उसके पास एक पुरानी मास्टर-की है।",
+      "next": "scene4"
+    },
+    "scene4": {
+      "part": 1,
+      "title": "Upar Jaana Ya Rukna?",
+      "title_hi": "ऊपर जाएँ या रुकें?",
+      "mood": "horror-corridor",
+      "speaker": "Naina",
+      "majorDecision": true,
+      "text": "Raat ko corridor se kisi ke chalne ki awaaz aati hai. Phir darwaze par teen knocks hote hain.\n\nIshaan dheere se kehta hai: \"Yeh awaaz upar se aayi thi.\"\n\nNaina ko chunna hai—awaaz ka source dhoondhne Ishaan ke saath upar jaaye, ya Raghav ko jagakar usse sach poochhe?",
+      "text_hi": "रात को कॉरिडोर से किसी के चलने की आवाज़ आती है। फिर दरवाज़े पर तीन दस्तक होती हैं।\n\nईशान धीरे से कहता है: \"यह आवाज़ ऊपर से आई थी।\"\n\nनैना को चुनना है—आवाज़ का स्रोत ढूँढ़ने ईशान के साथ ऊपर जाए या राघव को जगाकर उससे सच पूछे?",
+      "choices": [
+        { "label": "Ishaan, mere saath chalo. Hum awaaz ka source dekhenge.", "label_hi": "ईशान, मेरे साथ चलो। हम आवाज़ का स्रोत देखेंगे।", "next": "scene4a", "effects": { "ishaanTrust": 1, "raghavTrust": -1 } },
+        { "label": "Nahi. Raghav ko jagao, hum usse sach poochhenge.", "label_hi": "नहीं। राघव को जगाओ, हम उससे सच पूछेंगे।", "next": "scene4b", "effects": { "raghavTrust": 1, "curiosity": 1 } }
+      ]
+    },
+    "scene4a": {
+      "part": 1,
+      "title": "Corridor Mein",
+      "title_hi": "कॉरिडोर में",
+      "mood": "horror-corridor",
+      "speaker": "Ishaan",
+      "text": "Naina aur Ishaan upar jaate hain. Camera monitor par band darwaza phir nazar aata hai. Raghav ko unke jaane ka pata chal jaata hai aur woh gusse mein unke peeche aata hai.\n\nAsli deewar par darwaza nahi hai—lekin uske peeche se teen dheemi knocks sunai deti hain.",
+      "text_hi": "नैना और ईशान ऊपर जाते हैं। कैमरा मॉनिटर पर बंद दरवाज़ा फिर दिखता है। राघव को उनके जाने का पता चल जाता है और वह ग़ुस्से में उनके पीछे आता है।\n\nअसली दीवार पर कोई दरवाज़ा नहीं है—फिर भी उसके पीछे से तीन धीमी दस्तक सुनाई देती हैं।",
+      "next": "scene5"
+    },
+    "scene4b": {
+      "part": 1,
+      "title": "Purana Register",
+      "title_hi": "पुराना रजिस्टर",
+      "mood": "horror-lobby",
+      "speaker": "Raghav",
+      "text": "Naina aur Ishaan Raghav ko jagate hain. Raghav unhe guesthouse ka purana register dikhata hai, lekin upar jaane se ab bhi rokta hai.\n\nRegister ka cover geela hai, jaise abhi kisi ne baarish mein pakda ho.",
+      "text_hi": "नैना और ईशान राघव को जगाते हैं। राघव उन्हें गेस्टहाउस का पुराना रजिस्टर दिखाता है, लेकिन ऊपर जाने से अब भी रोकता है।\n\nरजिस्टर का कवर गीला है, जैसे अभी किसी ने उसे बारिश में पकड़ा हो।",
+      "next": "scene5"
+    },
+    "scene5": {
+      "part": 2,
+      "title": "Register Ka Naam",
+      "title_hi": "रजिस्टर में नाम",
+      "mood": "horror-register",
+      "speaker": "Naina",
+      "text": "Purane register ke pages dheere se khulte hain. Ek guest ka naam baar-baar likha hai—Naina. Dates purani hain, jab Naina paida bhi nahi hui thi.\n\nRaghav kehta hai ki register mein galti hogi. Ishaan ko page par geele ungliyon ke nishaan dikhte hain.",
+      "text_hi": "पुराने रजिस्टर के पन्ने धीरे-धीरे खुलते हैं। एक मेहमान का नाम बार-बार लिखा है—नैना। तारीख़ें इतनी पुरानी हैं कि तब नैना पैदा भी नहीं हुई थी।\n\nराघव कहता है कि रजिस्टर में ग़लती होगी। ईशान को पन्ने पर गीली उँगलियों के निशान दिखते हैं।",
+      "conditionalText": [
+        {
+          "if": { "evidenceBackup": { "equals": true } },
+          "text": "Naina ko apne backup ki recording mein bhi page palatne ki awaaz sunai deti hai.",
+          "text_hi": "नैना को अपने बैकअप की रिकॉर्डिंग में पन्ना पलटने की आवाज़ भी सुनाई देती है।"
+        },
+        {
+          "if": { "evidenceBackup": { "equals": false } },
+          "text": "Ishaan ko recording delete karne ke baad bhi woh awaaz yaad hai: \"Darwaza kholo.\"",
+          "text_hi": "रिकॉर्डिंग डिलीट करने के बाद भी ईशान को वह आवाज़ याद है: \"दरवाज़ा खोलो।\""
+        }
+      ],
+      "next": "scene6"
+    },
+    "scene6": {
+      "part": 2,
+      "title": "Room 13 Ka Darwaza",
+      "title_hi": "रूम 13 का दरवाज़ा",
+      "mood": "horror-door",
+      "speaker": "Raghav",
+      "text": "Corridor ke aakhri kone mein ab Room 13 ka darwaza saaf nazar aata hai. Darwaze ke neeche se roshni nikal rahi hai. Andar se Naina ki hi awaaz aati hai: \"Ishaan, mujhe bahar nikalo.\"\n\nIshaan kehta hai: \"Tum toh yahin ho.\"\n\nRaghav batata hai ki kai saal pehle guesthouse mein ek kamra band karna pada tha. Us raat ke baad se kabhi-kabhi logon ko apni hi awaazein sunai deti hain.",
+      "text_hi": "कॉरिडोर के आख़िरी कोने में अब रूम 13 का दरवाज़ा साफ़ दिखता है। दरवाज़े के नीचे से रोशनी निकल रही है। अंदर से नैना की ही आवाज़ आती है: \"ईशान, मुझे बाहर निकालो।\"\n\nईशान कहता है: \"तुम तो यहीं हो।\"\n\nराघव बताता है कि कई साल पहले गेस्टहाउस का एक कमरा बंद करना पड़ा था। उस रात के बाद से कभी-कभी लोगों को अपनी ही आवाज़ें सुनाई देती हैं।",
+      "next": "scene7"
+    },
+    "scene7": {
+      "part": 2,
+      "title": "Darwaza Kholen Ya Record Karein?",
+      "title_hi": "दरवाज़ा खोलें या रिकॉर्ड करें?",
+      "mood": "horror-door",
+      "speaker": "Naina",
+      "majorDecision": true,
+      "text": "Darwaze ke andar se zor se knock hota hai. Naina ke camera ki screen apne-aap on ho jaati hai.\n\nDarwaze par Raghav ki master key hai. Ishaan recording setup karne ke liye taiyaar hai. Naina ko faisla karna hai: darwaza khole ya pehle awaaz aur footage record kare?",
+      "text_hi": "दरवाज़े के अंदर से ज़ोर की दस्तक होती है। नैना के कैमरे की स्क्रीन अपने-आप चालू हो जाती है।\n\nराघव के पास मास्टर-की है। ईशान रिकॉर्डिंग सेट करने के लिए तैयार है। नैना को फ़ैसला करना है: दरवाज़ा खोले या पहले आवाज़ और फ़ुटेज रिकॉर्ड करे?",
+      "choices": [
+        { "label": "Raghav, chaabi do. Humein andar dekhna hoga.", "label_hi": "राघव, चाबी दो। हमें अंदर देखना होगा।", "next": "scene7a", "effects": { "doorOpened": true, "raghavTrust": 1 } },
+        { "label": "Pehle iski awaaz aur footage record karte hain.", "label_hi": "पहले इसकी आवाज़ और फ़ुटेज रिकॉर्ड करते हैं।", "next": "scene7b", "effects": { "evidenceRecorded": true, "ishaanTrust": 1, "curiosity": 1 } }
+      ]
+    },
+    "scene7a": {
+      "part": 2,
+      "title": "Andar Ka Kamra",
+      "title_hi": "अंदर का कमरा",
+      "mood": "horror-room",
+      "speaker": "Naina",
+      "text": "Darwaza khulta hai. Andar ka kamra unke guesthouse wale kamre jaisa hai, lekin har cheez dhool se dhaki hai. Ishaan darwaze ke paas rukta hai. Raghav master key pakde unke peeche khada hai.",
+      "text_hi": "दरवाज़ा खुलता है। अंदर का कमरा उनके गेस्टहाउस वाले कमरे जैसा है, लेकिन हर चीज़ धूल से ढकी है। ईशान दरवाज़े के पास रुकता है। राघव मास्टर-की पकड़े उनके पीछे खड़ा है।",
+      "next": "scene8"
+    },
+    "scene7b": {
+      "part": 2,
+      "title": "Chauthi Awaaz",
+      "title_hi": "चौथी आवाज़",
+      "mood": "horror-recording",
+      "speaker": "Ishaan",
+      "text": "Ishaan recording setup karta hai. Playback mein Naina, Ishaan aur Raghav ki awaazon ke beech ek chauthi awaaz sunai deti hai: \"Ek hi bahar jaayega.\"\n\nPlayback rukte hi Raghav corridor se gaayab hai. Darwaza ab bhi band hai.",
+      "text_hi": "ईशान रिकॉर्डिंग सेट करता है। प्लेबैक में नैना, ईशान और राघव की आवाज़ों के बीच चौथी आवाज़ सुनाई देती है: \"एक ही बाहर जाएगा।\"\n\nप्लेबैक रुकते ही राघव कॉरिडोर से ग़ायब है। दरवाज़ा अब भी बंद है।",
+      "next": "scene8"
+    },
+    "scene8": {
+      "part": 3,
+      "title": "Aaina",
+      "title_hi": "आईना",
+      "mood": "horror-mirror",
+      "speaker": "Naina",
+      "text": "Room 13 mein ek purana mirror hai. Naina aur Ishaan ke reflections ke peeche darwaze ke bahar Raghav ki parchai dikh rahi hai.\n\nMirror par ungli se likha dikhai deta hai: \"Naam register mein chhodo.\"",
+      "text_hi": "रूम 13 में एक पुराना आईना है। नैना और ईशान के प्रतिबिंबों के पीछे दरवाज़े के बाहर राघव की परछाईं दिख रही है।\n\nआईने पर उँगली से लिखा दिखता है: \"नाम रजिस्टर में छोड़ दो।\"",
+      "conditionalText": [
+        {
+          "if": { "doorOpened": { "equals": true } },
+          "text": "Naina ko dhool lage apne kamre ka har samaan pehchaan mein aata hai. Yeh kamra uske kamre ki hi copy hai. Asli Raghav unke saath hai, par uska reflection darwaze ke bahar khada hai.\n\nRaghav kehta hai ki guesthouse se nikalne ke liye register ki entry mitani hogi.",
+          "text_hi": "धूल से ढकी हर चीज़ नैना के कमरे जैसी है। यह कमरा उसके कमरे की हूबहू नकल है। असली राघव उनके साथ है, लेकिन उसका प्रतिबिंब दरवाज़े के बाहर खड़ा है।\n\nराघव कहता है कि गेस्टहाउस से निकलने के लिए रजिस्टर की एंट्री मिटानी होगी।"
+        },
+        {
+          "if": { "evidenceRecorded": { "equals": true } },
+          "text": "Ishaan playback mein chauthi awaaz phir sunta hai. Is baar woh uske apne microphone ke bilkul paas se aayi hai. Raghav corridor mein gaayab hai, par uska reflection darwaze ke bahar dikh raha hai.\n\nMirror ke andar se Raghav ki awaaz kehti hai ki register ki entry mitani hogi.",
+          "text_hi": "ईशान प्लेबैक में चौथी आवाज़ फिर सुनता है। इस बार वह उसके अपने माइक्रोफ़ोन के बिल्कुल पास से आई है। राघव कॉरिडोर में ग़ायब है, लेकिन उसका प्रतिबिंब दरवाज़े के बाहर दिख रहा है।\n\nआईने के अंदर से राघव की आवाज़ कहती है कि रजिस्टर की एंट्री मिटानी होगी।"
+        }
+      ],
+      "next": "scene9"
+    },
+    "scene9": {
+      "part": 3,
+      "title": "Kaun Bahar Jaayega?",
+      "title_hi": "कौन बाहर जाएगा?",
+      "mood": "horror-ending",
+      "speaker": "Naina",
+      "text": "Corridor ka darwaza dheere-dheere band ho raha hai. Register lobby mein hai, par Room 13 ka darwaza khula hai. Teeno ko abhi faisla karna hai.\n\nNaina ko register par apna naam dikhta hai. Ishaan use kehta hai ki naam kaat de.",
+      "text_hi": "कॉरिडोर का दरवाज़ा धीरे-धीरे बंद हो रहा है। रजिस्टर लॉबी में है, लेकिन रूम 13 का दरवाज़ा खुला है। तीनों को अभी फ़ैसला करना है।\n\nनैना को रजिस्टर में अपना नाम दिखता है। ईशान उससे नाम काटने को कहता है।",
+      "conditionalText": [
+        {
+          "if": { "ishaanTrust": { "gte": 1 } },
+          "text": "Ishaan Naina ke saath khada hota hai aur use register tak pahunchne mein madad karta hai.",
+          "text_hi": "ईशान नैना के साथ खड़ा होता है और उसे रजिस्टर तक पहुँचने में मदद करता है।"
+        },
+        {
+          "if": { "ishaanTrust": { "lte": 0 } },
+          "text": "Ishaan ek kadam peeche hat jaata hai. Uski awaaz kaanpti hai: \"Naina, pehle suno.\"",
+          "text_hi": "ईशान एक क़दम पीछे हट जाता है। उसकी आवाज़ काँपती है: \"नैना, पहले सुनो।\""
+        },
+        {
+          "if": { "doorOpened": { "equals": true }, "raghavTrust": { "gte": 1 } },
+          "text": "Raghav master key Naina ko deta hai aur kehta hai, \"Jo bhi karo, naam yahin chhodna.\"",
+          "text_hi": "राघव मास्टर-की नैना को देता है और कहता है, \"जो भी करो, नाम यहीं छोड़ना।\""
+        },
+        {
+          "if": { "doorOpened": { "equals": true }, "raghavTrust": { "lte": 0 } },
+          "text": "Raghav master key apne haath mein kas kar pakde rakhta hai.",
+          "text_hi": "राघव मास्टर-की अपने हाथ में कसकर पकड़े रहता है।"
+        },
+        {
+          "if": { "evidenceRecorded": { "equals": true }, "raghavTrust": { "gte": 1 } },
+          "text": "Raghav ki awaaz mirror ke andar se aati hai: \"Jo bhi karo, naam yahin chhodna.\"",
+          "text_hi": "आईने के अंदर से राघव की आवाज़ आती है: \"जो भी करो, नाम यहीं छोड़ना।\""
+        },
+        {
+          "if": { "evidenceRecorded": { "equals": true }, "raghavTrust": { "lte": 0 } },
+          "text": "Raghav ka reflection master key ko darwaze ke peeche chhupa leta hai.",
+          "text_hi": "राघव का प्रतिबिंब मास्टर-की को दरवाज़े के पीछे छिपा लेता है।"
+        }
+      ],
+      "choices": [
+        { "label": "Register se apna naam mita do.", "label_hi": "रजिस्टर से अपना नाम मिटा दो।", "choice": "A", "effects": { "registerErased": true } },
+        { "label": "Raghav, master key se darwaza band karo.", "label_hi": "राघव, मास्टर-की से दरवाज़ा बंद करो।", "choice": "B", "effects": {} },
+        { "label": "Naam mat kaato. Hum yahin se bahar nikalenge.", "label_hi": "नाम मत काटो। हम यहीं से बाहर निकलेंगे।", "choice": "C", "effects": {} }
+      ],
+      "finalDecision": true
+    },
+    "ending_morning": {
+      "mood": "ending-home",
+      "ending": {
+        "name": "Subah Ka Raasta",
+        "name_hi": "सुबह का रास्ता",
+        "text": "Naina register se apna naam mita deti hai. Teeno guesthouse se bahar aa jaate hain. Camera footage mein Room 13 kabhi dikhai nahi deta—magar audio mein ek aakhri knock sunai deta hai.",
+        "text_hi": "नैना रजिस्टर से अपना नाम मिटा देती है। तीनों गेस्टहाउस से बाहर आ जाते हैं। कैमरा फ़ुटेज में रूम 13 कभी नहीं दिखता—मगर ऑडियो में एक आख़िरी दस्तक सुनाई देती है।"
+      }
+    },
+    "ending_locked_room": {
+      "mood": "ending-sad",
+      "ending": {
+        "name": "Band Kamra",
+        "name_hi": "बंद कमरा",
+        "text": "Raghav master key se darwaza band kar deta hai. Naina aur Ishaan nikal jaate hain, lekin Raghav guesthouse ke andar reh jaata hai. Agli subah guesthouse ki chaabi darwaze par latakti milti hai; Raghav ka koi pata nahi.",
+        "text_hi": "राघव मास्टर-की से दरवाज़ा बंद कर देता है। नैना और ईशान बाहर निकल जाते हैं, लेकिन राघव गेस्टहाउस के अंदर रह जाता है। अगली सुबह गेस्टहाउस की चाबी दरवाज़े पर लटकी मिलती है; राघव का कोई पता नहीं।"
+      }
+    },
+    "ending_new_entry": {
+      "mood": "ending-shadow",
+      "ending": {
+        "name": "Nayi Entry",
+        "name_hi": "नई एंट्री",
+        "text": "Naina aur Ishaan bahar nikalte hain, par usne register se apna naam nahi mitaya. Agli subah guesthouse ke register mein ek nayi entry milti hai: \"Room 13 — Naina.\"",
+        "text_hi": "नैना और ईशान बाहर निकलते हैं, लेकिन उसने रजिस्टर से अपना नाम नहीं मिटाया। अगली सुबह गेस्टहाउस के रजिस्टर में एक नई एंट्री मिलती है: \"रूम 13 — नैना।\""
+      }
+    }
+  },
+  "endingRules": [
+    { "choice": "A", "if": { "registerErased": { "equals": true } }, "ending": "ending_morning" },
+    { "choice": "B", "ending": "ending_locked_room" },
+    { "choice": "C", "if": { "doorOpened": { "equals": true } }, "ending": "ending_new_entry" },
+    { "choice": "C", "else": true, "ending": "ending_locked_room" },
+    { "choice": "A", "else": true, "ending": "ending_morning" }
+  ]
+}

@@ -1,5 +1,12 @@
 {
+  "id": "story-1147",
   "title": "11:47",
+  "title_hi": "11:47",
+  "summary": "A missing friend calls at midnight. Choose whom to trust as a mystery unfolds.",
+  "summary_hi": "एक साल से लापता दोस्त का आधी रात को फ़ोन आता है। रहस्य के बीच चुनें कि किस पर भरोसा करना है।",
+  "callerName": "Rohan",
+  "hook": "Ek saal baad. Raat ke 11:47.",
+  "hook_hi": "एक साल बाद। रात के 11:47 बजे।",
   "start": "scene1",
   "characters": [
     { "id": "dev", "name": "Dev", "name_hi": "देव", "role": "main character" },

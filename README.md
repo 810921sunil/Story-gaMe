@@ -1,6 +1,6 @@
 # 11:47 — Interactive Story Prototype
 
-A React + Vite, mobile-first cinematic mystery in Hinglish and Hindi. The expanded story has three parts, five characters, shared world tags, branching scenes, and five tag-dependent endings.
+A React + Vite, mobile-first cinematic story player in Hinglish and Hindi. Viewers choose between three interactive mysteries from the opening story library.
 
 ## Run locally
 
@@ -40,16 +40,21 @@ src/
   engine.js                Shared, framework-independent branching and tag logic
   engine.test.js           Branch, tag, automatic-scene and ending tests
   data/
-    story.json             Characters, tags, Hinglish/Hindi scenes and ending rules
+    story.json             Rohan's mystery, its tags and five endings
+    aakhri-call.json       Aarav, Kabir and Meera's mystery and three endings
+    room-13.json           Naina, Ishaan and Raghav's horror story
 ```
 
 ## Prototype behavior
 
-- Start the story from Rohan's incoming call; supported phones also vibrate.
+- Choose **11:47**, **11:47 — Aakhri Call**, or **Room 13 — Darwaze Ke Peechhe**.
+- Start each story from its incoming call; supported phones also vibrate.
 - Switch between the original Hinglish dialogue and Hindi using the language button.
 - Scene text types in and can be tapped to reveal instantly.
-- Decisions show the shared **bharosa**, **sach**, and **khatra** tags. Choices remain for 10 seconds; if time runs out, option B is selected.
+- Decisions show each story's tags. Choices remain for 10 seconds; if time runs out, option B is selected.
 - The police and factory scenes continue automatically after their narration; their entry effects update tags once.
-- The last choice selects an ending by the ordered rules in `src/data/story.json`.
-- Discovered endings persist in browser storage and the remaining endings stay locked.
+- The last choice selects an ending by the ordered rules in that story's JSON data.
+- Discovered endings persist separately for each story in browser storage.
+- Turn motion effects off with the **FX** control; the browser's reduced-motion preference is also respected.
+- Long scenes and the story picker scroll on smaller screens and account for mobile safe areas.
 - There are no video assets or backend in this prototype. Scene mood is represented by CSS illustration and gradients.

@@ -1,0 +1,229 @@
+{
+  "id": "aakhri-call",
+  "title": "11:47 — Aakhri Call",
+  "title_hi": "11:47 — आख़िरी कॉल",
+  "summary": "Meera has been missing for three days. One late-night call sends Aarav and Kabir to an abandoned radio station.",
+  "summary_hi": "मीरा तीन दिन से लापता है। देर रात आए एक फ़ोन के बाद आरव और कबीर एक पुराने रेडियो स्टेशन पहुँचते हैं।",
+  "callerName": "Meera",
+  "hook": "Teen din baad. Raat ke 11:47.",
+  "hook_hi": "तीन दिन बाद। रात के 11:47 बजे।",
+  "start": "scene1",
+  "characters": [
+    { "id": "aarav", "name": "Aarav", "name_hi": "आरव", "role": "Meera's childhood friend" },
+    { "id": "kabir", "name": "Kabir", "name_hi": "कबीर", "role": "Meera's protective older brother" },
+    { "id": "meera", "name": "Meera", "name_hi": "मीरा", "role": "Missing for three days" }
+  ],
+  "tags": [
+    { "id": "kabirTrust", "name": "Kabir trust", "name_hi": "कबीर पर भरोसा", "start": 0 },
+    { "id": "meeraTrust", "name": "Meera trust", "name_hi": "मीरा पर भरोसा", "start": 0 },
+    { "id": "fileToPolice", "name": "File to police", "name_hi": "फ़ाइल पुलिस को", "start": false },
+    { "id": "searchedAlone", "name": "Searched alone", "name_hi": "अकेले तलाश", "start": false },
+    { "id": "caution", "name": "Caution", "name_hi": "सावधानी", "start": 0 }
+  ],
+  "scenes": {
+    "scene1": {
+      "part": 1,
+      "title": "11:47 ka phone",
+      "title_hi": "11:47 का फ़ोन",
+      "mood": "call",
+      "speaker": "Meera",
+      "text": "Raat ka waqt. Aarav apne kamre mein laptop ke saamne baitha hai. Kamre ki light band hai; sirf laptop aur phone ki roshni uske chehre par pad rahi hai. Phone screen par 11:47 PM dikhai deta hai. Unknown number se call aata hai.\n\nAarav call uthata hai. Pehle kuch seconds sirf static sunai deta hai. Phir Meera ki ghabraai hui awaaz.\n\nMeera: \"Aarav… meri baat dhyaan se sun. Station mat aana.\"\nAarav: \"Meera? Tum kahan ho? Teen din se—\"\nMeera: \"Kabir par bharosa mat karna.\"\n\nCall kat jaata hai. Aarav ke laptop par Meera ka purana photo dikhta hai. Uske neeche ek location pin flash hota hai: Purana Radio Station.",
+      "text_hi": "रात का समय है। आरव अपने कमरे में लैपटॉप के सामने बैठा है। कमरे की लाइट बंद है; सिर्फ़ लैपटॉप और फ़ोन की रोशनी उसके चेहरे पर पड़ रही है। फ़ोन की स्क्रीन पर 11:47 PM दिखता है। अनजान नंबर से कॉल आती है।\n\nआरव कॉल उठाता है। पहले कुछ सेकंड सिर्फ़ स्टैटिक सुनाई देता है। फिर मीरा की घबराई हुई आवाज़ आती है।\n\nमीरा: \"आरव… मेरी बात ध्यान से सुन। स्टेशन मत आना।\"\nआरव: \"मीरा? तुम कहाँ हो? तीन दिन से—\"\nमीरा: \"कबीर पर भरोसा मत करना।\"\n\nकॉल कट जाती है। आरव के लैपटॉप पर मीरा की पुरानी तस्वीर दिखती है। उसके नीचे एक लोकेशन पिन चमकता है: पुराना रेडियो स्टेशन।",
+      "choices": [
+        { "label": "Main Kabir ko abhi call karta hoon.", "label_hi": "मैं कबीर को अभी कॉल करता हूँ।", "next": "scene2", "effects": { "kabirTrust": 1 } },
+        { "label": "Pehle pata karta hoon call kahan se aaya.", "label_hi": "पहले पता करता हूँ कि कॉल कहाँ से आया।", "next": "scene2", "effects": { "caution": 1 } }
+      ]
+    },
+    "scene2": {
+      "part": 1,
+      "title": "Kabir se mulaqat",
+      "title_hi": "कबीर से मुलाक़ात",
+      "mood": "naina",
+      "speaker": "Kabir",
+      "text": "Aarav ek chhoti chai ki dukaan par Kabir se milta hai. Bahar halki baarish hai. Dono ek hi table par hain, lekin unke beech khaali kursi hai. Kabir thaka hua lagta hai.\n\nAarav use call wali baat batata hai. Kabir turant station jaane se mana karta hai.\n\nKabir: \"Meera wahan nahi hai.\"\nAarav: \"Tumhe itni jaldi kaise pata?\"\n\nKabir jawab dene se pehle nazar hata leta hai. Phir woh ek purani key table par rakhta hai. Key par chhota sa label hai: ST-4.",
+      "text_hi": "आरव एक छोटी-सी चाय की दुकान पर कबीर से मिलता है। बाहर हल्की बारिश है। दोनों एक ही मेज़ पर बैठे हैं, लेकिन उनके बीच की कुर्सी खाली है। कबीर थका हुआ लगता है।\n\nआरव उसे कॉल के बारे में बताता है। कबीर तुरंत स्टेशन जाने से मना करता है।\n\nकबीर: \"मीरा वहाँ नहीं है।\"\nआरव: \"तुम्हें इतनी जल्दी कैसे पता?\"\n\nकबीर जवाब देने से पहले नज़रें हटा लेता है। फिर वह मेज़ पर एक पुरानी चाबी रखता है। चाबी पर छोटा-सा लेबल है: ST-4।",
+      "choices": [
+        { "label": "Seedha batao, tum station ke baare mein kya jaante ho?", "label_hi": "सीधे बताओ, स्टेशन के बारे में क्या जानते हो?", "next": "scene3", "effects": { "kabirTrust": -1 } },
+        { "label": "Theek hai. Pehle uska clue dekhte hain.", "label_hi": "ठीक है। पहले उसका सुराग देखते हैं।", "next": "scene3", "effects": { "kabirTrust": 1 } }
+      ]
+    },
+    "scene3": {
+      "part": 1,
+      "title": "Band darwaza",
+      "title_hi": "बंद दरवाज़ा",
+      "mood": "door",
+      "speaker": "Aarav",
+      "text": "Dono purane radio station ke bahar pahunchte hain. Building band hai. Gate par purana sign latak raha hai. Darwaze ke paas ek chhota camera laga hai, lekin uski light band hai.\n\nKabir kehta hai ki andar jaana sahi nahi. Aarav ko darwaze ke neeche ek folded paper dikhta hai. Us par likha hai: \"11:47 ke baad andar aana.\"\n\nAarav: \"Yeh Meera ne likha hai?\"\nKabir: \"Ho sakta hai. Ya kisi ne humein yahan bulaya ho.\"",
+      "text_hi": "दोनों पुराने रेडियो स्टेशन के बाहर पहुँचते हैं। इमारत बंद है। गेट पर पुराना साइन लटका है। दरवाज़े के पास एक छोटा कैमरा लगा है, लेकिन उसकी लाइट बंद है।\n\nकबीर कहता है कि अंदर जाना ठीक नहीं। आरव को दरवाज़े के नीचे एक मुड़ा हुआ कागज़ दिखता है। उस पर लिखा है: \"11:47 के बाद अंदर आना।\"\n\nआरव: \"क्या यह मीरा ने लिखा है?\"\nकबीर: \"हो सकता है। या किसी ने हमें यहाँ बुलाया हो।\"",
+      "choices": [
+        { "label": "Paper Kabir ko dikhao.", "label_hi": "कागज़ कबीर को दिखाओ।", "next": "scene4", "effects": { "kabirTrust": 1 } },
+        { "label": "Paper apne paas rakho.", "label_hi": "कागज़ अपने पास रखो।", "next": "scene4", "effects": { "caution": 1 } }
+      ]
+    },
+    "scene4": {
+      "part": 1,
+      "title": "Saath ya akele?",
+      "title_hi": "साथ या अकेले?",
+      "mood": "choice",
+      "speaker": "Aarav",
+      "majorDecision": true,
+      "text": "Aarav station ke side entrance ke paas khada hai. Kabir main gate ke paas rukta hai. Dono ke chehre par phone ki torch ka halka ujala hai.\n\nAarav ko faisla karna hai: Kabir ko saath le ya akele andar jaaye?",
+      "text_hi": "आरव स्टेशन के साइड एंट्रेंस के पास खड़ा है। कबीर मुख्य गेट के पास रुकता है। दोनों के चेहरों पर फ़ोन की टॉर्च की हल्की रोशनी है।\n\nआरव को फ़ैसला करना है: कबीर को साथ ले या अकेले अंदर जाए?",
+      "choices": [
+        { "label": "Kabir, mere saath chalo. Jo bhi hai, saath dekhenge.", "label_hi": "कबीर, मेरे साथ चलो। जो भी होगा, साथ देखेंगे।", "next": "scene4a", "effects": { "kabirTrust": 1 } },
+        { "label": "Main akela jaaunga. Tum yahin ruko.", "label_hi": "मैं अकेला जाऊँगा। तुम यहीं रुको।", "next": "scene4b", "effects": { "searchedAlone": true, "kabirTrust": -1 } }
+      ]
+    },
+    "scene4a": {
+      "part": 1,
+      "title": "Saath andar",
+      "title_hi": "साथ अंदर",
+      "mood": "factory",
+      "speaker": "Kabir",
+      "text": "Kabir Aarav ke saath andar jaata hai. Dono ek corridor se guzarte hain. Kabir ko purane kamre ka access code yaad hai aur woh locked room kholne mein madad karta hai.",
+      "text_hi": "कबीर आरव के साथ अंदर जाता है। दोनों एक गलियारे से गुज़रते हैं। कबीर को पुराने कमरे का एक्सेस कोड याद है और वह बंद कमरा खोलने में मदद करता है।",
+      "next": "scene5"
+    },
+    "scene4b": {
+      "part": 1,
+      "title": "Aarav akela",
+      "title_hi": "आरव अकेला",
+      "mood": "factory",
+      "speaker": "Aarav",
+      "text": "Aarav khidki se andar ghusta hai. Use ek extra clue milta hai. Kabir bahar se phone par direction deta hai, lekin uski awaaz tense hai. Kabir ko lagta hai Aarav us par bharosa nahi karta.",
+      "text_hi": "आरव खिड़की से अंदर घुसता है। उसे एक अतिरिक्त सुराग मिलता है। कबीर बाहर से फ़ोन पर रास्ता बताता है, लेकिन उसकी आवाज़ में तनाव है। कबीर को लगता है कि आरव उस पर भरोसा नहीं करता।",
+      "next": "scene5"
+    },
+    "scene5": {
+      "part": 2,
+      "title": "Awaaz jo ruk gayi",
+      "title_hi": "रुक गई आवाज़",
+      "mood": "flashback",
+      "speaker": "Meera",
+      "text": "Control room mein purana soundboard, dhool se dhake headphones aur ek chhota recorder hai. Aarav recorder play karta hai. Pehle station ki ghadi ki tik-tik sunai deti hai, phir Meera ki awaaz.\n\nMeera ki recording: \"Agar yeh tum sun rahe ho, toh mujhe abhi tak woh file nahi mili. Kabir ko—\"\n\nRecording beech mein ruk jaati hai. Kabir kehta hai ki usne yeh recording pehle kabhi nahi suni. Aarav ko desk ke neeche ek chhoti memory card milti hai.\n\nAarav: \"Tumne kaha tha Meera yahan nahi hai.\"\nKabir: \"Mujhe laga nahi thi. Main sab kuch nahi jaanta.\"\n\nMemory card mein ek audio file aur ek purani tasveer milti hai. Tasveer mein station ke bahar Meera aur Kabir dikhte hain.",
+      "text_hi": "कंट्रोल रूम में पुराना साउंडबोर्ड, धूल से ढके हेडफ़ोन और एक छोटा रिकॉर्डर है। आरव रिकॉर्डर चलाता है। पहले स्टेशन की घड़ी की टिक-टिक सुनाई देती है, फिर मीरा की आवाज़।\n\nमीरा की रिकॉर्डिंग: \"अगर तुम यह सुन रहे हो, तो मुझे अभी तक वह फ़ाइल नहीं मिली। कबीर को—\"\n\nरिकॉर्डिंग बीच में रुक जाती है। कबीर कहता है कि उसने यह रिकॉर्डिंग पहले कभी नहीं सुनी। आरव को डेस्क के नीचे एक छोटा मेमोरी कार्ड मिलता है।\n\nआरव: \"तुमने कहा था मीरा यहाँ नहीं है।\"\nकबीर: \"मुझे लगा वह यहाँ नहीं थी। मुझे सब कुछ नहीं पता।\"\n\nमेमोरी कार्ड में एक ऑडियो फ़ाइल और पुरानी तस्वीर मिलती है। तस्वीर में स्टेशन के बाहर मीरा और कबीर दिखाई देते हैं।",
+      "choices": [
+        { "label": "Main tumhari baat maanunga. Pehle file sunte hain.", "label_hi": "मैं तुम्हारी बात मानूँगा। पहले फ़ाइल सुनते हैं।", "next": "scene6", "effects": { "kabirTrust": 1, "meeraTrust": 1 } },
+        { "label": "Mujhe lagta hai tum kuch chhupa rahe ho.", "label_hi": "मुझे लगता है तुम कुछ छिपा रहे हो।", "next": "scene6", "effects": { "kabirTrust": -1, "meeraTrust": -1 } }
+      ]
+    },
+    "scene6": {
+      "part": 2,
+      "title": "Kabir ka raaz",
+      "title_hi": "कबीर का राज़",
+      "mood": "showdown",
+      "speaker": "Kabir",
+      "text": "Station ke rooftop par dono khade hain. Door shehar ki lights dikh rahi hain. Kabir ke haath mein purani tasveer hai. Hawa tez hai, lekin music dheema aur tense hai.\n\nKabir maanta hai ki Meera laapata hone se ek din pehle usse mila tha.\n\nKabir: \"Usne mujhse ek file sambhal kar rakhne ko kaha tha. Maine mana kar diya.\"\nAarav: \"Kyun?\"\nKabir: \"Mujhe laga woh kisi museebat mein pad jaayegi. Main use rokna chahta tha. Uske baad woh chali gayi.\"\n\nKabir batata hai ki file station ke record room mein ho sakti hai. Use yeh nahi pata ki Meera ab kahan hai. Aarav ke phone par naya message aata hai: \"Record room. Jaldi.\"",
+      "text_hi": "स्टेशन की छत पर दोनों खड़े हैं। दूर शहर की लाइटें दिख रही हैं। कबीर के हाथ में पुरानी तस्वीर है। हवा तेज़ है, लेकिन संगीत धीमा और तनाव भरा है।\n\nकबीर मानता है कि मीरा के लापता होने से एक दिन पहले वह उससे मिला था।\n\nकबीर: \"उसने मुझसे एक फ़ाइल संभालकर रखने को कहा था। मैंने मना कर दिया।\"\nआरव: \"क्यों?\"\nकबीर: \"मुझे लगा वह किसी मुसीबत में पड़ जाएगी। मैं उसे रोकना चाहता था। उसके बाद वह चली गई।\"\n\nकबीर बताता है कि फ़ाइल स्टेशन के रिकॉर्ड रूम में हो सकती है। उसे नहीं पता कि मीरा अब कहाँ है। आरव के फ़ोन पर नया संदेश आता है: \"रिकॉर्ड रूम। जल्दी।\"",
+      "choices": [
+        { "label": "Tumne galat kiya, par ab sach dhoondhne mein madad karo.", "label_hi": "तुमने ग़लत किया, लेकिन अब सच ढूँढ़ने में मदद करो।", "next": "scene7", "effects": { "kabirTrust": 1, "meeraTrust": 1 } },
+        { "label": "Abhi mujhse door raho.", "label_hi": "अभी मुझसे दूर रहो।", "next": "scene7", "effects": { "kabirTrust": -1, "searchedAlone": true } }
+      ]
+    },
+    "scene7": {
+      "part": 2,
+      "title": "Pehle police ya pehle clue?",
+      "title_hi": "पहले पुलिस या पहले सुराग?",
+      "mood": "choice",
+      "speaker": "Aarav",
+      "majorDecision": true,
+      "text": "Record room mein ek purana computer chalu hota hai. Screen par Meera ka video khulta hai.\n\nMeera: \"Agar tum yahan tak aa gaye ho, toh file tumhare paas hogi. Police ko dene se pehle poori recording sunna. Uske bina galat insaan par ilzaam lagega.\"\n\nVideo ke baad Aarav ko memory card milti hai. Bahar se siren ki halki awaaz aati hai. Aarav ko chunna hai: file police ko de ya pehle Meera ka doosra clue dhoondhe?",
+      "text_hi": "रिकॉर्ड रूम में एक पुराना कंप्यूटर चालू होता है। स्क्रीन पर मीरा का वीडियो खुलता है।\n\nमीरा: \"अगर तुम यहाँ तक आ गए हो, तो फ़ाइल तुम्हारे पास होगी। पुलिस को देने से पहले पूरी रिकॉर्डिंग सुनना। उसके बिना ग़लत इंसान पर इल्ज़ाम लगेगा।\"\n\nवीडियो के बाद आरव को मेमोरी कार्ड मिलती है। बाहर से सायरन की हल्की आवाज़ आती है। आरव को चुनना है: फ़ाइल पुलिस को दे या पहले मीरा का दूसरा सुराग ढूँढ़े?",
+      "choices": [
+        { "label": "Hum file police ko abhi denge. Andaza laga kar der nahi kar sakte.", "label_hi": "हम फ़ाइल अभी पुलिस को देंगे। अंदाज़ा लगाकर देर नहीं कर सकते।", "next": "scene8a", "effects": { "fileToPolice": true, "meeraTrust": -1 } },
+        { "label": "Pehle Meera ka doosra clue dhoondhenge. Humein poori baat jaanani hai.", "label_hi": "पहले मीरा का दूसरा सुराग ढूँढ़ेंगे। हमें पूरी बात जाननी है।", "next": "scene8b", "effects": { "fileToPolice": false, "meeraTrust": 1 } }
+      ]
+    },
+    "scene8a": {
+      "part": 2,
+      "title": "Adhoori file",
+      "title_hi": "अधूरी फ़ाइल",
+      "mood": "police",
+      "speaker": "Aarav",
+      "text": "Police station ka chhota interview room. Aarav file officer ko deta hai. Kabir glass ke us paar khada hai. File khul jaati hai, lekin usmein sirf aadhi recording hoti hai. Aarav ko samajh aata hai ki Meera ka doosra clue zaroori tha.\n\nMeera tak pahunchne ka ek hi nishaan bacha hai: Purana Bus Depot.",
+      "text_hi": "पुलिस स्टेशन का छोटा इंटरव्यू रूम। आरव फ़ाइल अफ़सर को देता है। कबीर शीशे के उस पार खड़ा है। फ़ाइल खुलती है, लेकिन उसमें सिर्फ़ आधी रिकॉर्डिंग है। आरव समझ जाता है कि मीरा का दूसरा सुराग ज़रूरी था।\n\nमीरा तक पहुँचने का एक ही निशान बचा है: पुराना बस डिपो।",
+      "next": "scene9"
+    },
+    "scene8b": {
+      "part": 2,
+      "title": "Doosra clue",
+      "title_hi": "दूसरा सुराग",
+      "mood": "factory",
+      "speaker": "Meera",
+      "text": "Transmitter room mein laal emergency bulb blink kar raha hai. Aarav ko ek doosri recording milti hai. Usmein Meera kehti hai ki woh apni marzi se chhupi thi, lekin use madad chahiye. Kabir recording sun kar chup ho jaata hai.\n\nMeera tak pahunchne ka nishaan milta hai: Purana Bus Depot.",
+      "text_hi": "ट्रांसमीटर रूम में लाल इमरजेंसी बल्ब टिमटिमा रहा है। आरव को दूसरी रिकॉर्डिंग मिलती है। उसमें मीरा कहती है कि वह अपनी मर्ज़ी से छिपी थी, लेकिन उसे मदद चाहिए। कबीर रिकॉर्डिंग सुनकर चुप हो जाता है।\n\nमीरा तक पहुँचने का निशान मिलता है: पुराना बस डिपो।",
+      "next": "scene9"
+    },
+    "scene9": {
+      "part": 3,
+      "title": "Bus depot",
+      "title_hi": "बस डिपो",
+      "mood": "naina",
+      "speaker": "Meera",
+      "text": "Subah hone se pehle ka khaali bus depot. Ek bench par Meera ka scarf pada hai. Aarav use uthata hai. Door ke paas kadmon ki aahat sunai deti hai.\n\nMeera saamne aati hai. Woh zinda aur theek hai, lekin thaki hui. Woh batati hai ki kuch din ke liye gayab rehna uska apna faisla tha. Use waqt chahiye tha, aur woh nahi chahti thi ki Kabir ya Aarav uske liye faisla karein.\n\nMeera: \"Maine tum dono ko clues diye, kyunki mujhe pata tha tum aaoge. Lekin mujhe yeh bhi nahi pata tha tum kis par bharosa karoge.\"",
+      "text_hi": "सुबह होने से पहले का खाली बस डिपो। एक बेंच पर मीरा का स्कार्फ़ पड़ा है। आरव उसे उठाता है। दरवाज़े के पास क़दमों की आहट सुनाई देती है।\n\nमीरा सामने आती है। वह ज़िंदा और ठीक है, लेकिन थकी हुई। वह बताती है कि कुछ दिनों के लिए ग़ायब रहना उसका अपना फ़ैसला था। उसे वक़्त चाहिए था, और वह नहीं चाहती थी कि कबीर या आरव उसके लिए फ़ैसला करे।\n\nमीरा: \"मैंने तुम दोनों को सुराग दिए, क्योंकि मुझे पता था तुम आओगे। लेकिन मुझे यह भी नहीं पता था कि तुम किस पर भरोसा करोगे।\"",
+      "conditionalText": [
+        {
+          "if": { "kabirTrust": { "gte": 1 } },
+          "text": "Kabir khulkar apni galti maanta hai.",
+          "text_hi": "कबीर खुलकर अपनी ग़लती मानता है।"
+        },
+        {
+          "if": { "kabirTrust": { "lte": 0 } },
+          "text": "Kabir defensive ho jaata hai aur Meera ko bolne deta hai.",
+          "text_hi": "कबीर रक्षात्मक हो जाता है और मीरा को बोलने देता है।"
+        },
+        {
+          "if": { "fileToPolice": { "equals": true } },
+          "text": "Meera pehle file ka status poochti hai.",
+          "text_hi": "मीरा पहले फ़ाइल की स्थिति पूछती है।"
+        },
+        {
+          "if": { "fileToPolice": { "equals": false }, "searchedAlone": { "equals": true } },
+          "text": "Meera poochti hai, \"Tumne meri baat maan kar risk kyun liya?\"",
+          "text_hi": "मीरा पूछती है, \"मेरी बात मानकर तुमने जोखिम क्यों लिया?\""
+        }
+      ],
+      "choices": [
+        { "label": "Main tumhari baat sununga. Faisla tumhara hoga.", "label_hi": "मैं तुम्हारी बात सुनूँगा। फ़ैसला तुम्हारा होगा।", "choice": "A", "effects": { "meeraTrust": 1 } },
+        { "label": "Ab hum teeno milkar sach saamne rakhenge.", "label_hi": "अब हम तीनों मिलकर सच सामने रखेंगे।", "choice": "B", "effects": { "kabirTrust": 1, "meeraTrust": 1 } }
+      ],
+      "finalDecision": true
+    },
+    "ending_own_choice": {
+      "mood": "ending-home",
+      "ending": {
+        "name": "Apna Faisla",
+        "name_hi": "अपना फ़ैसला",
+        "text": "Aarav Meera ko khud decide karne deta hai. Meera batati hai ki woh abhi ghar nahi lautna chahti. Kabir use space deta hai. Teeno alag hote hain, lekin is baar bina jhooth bole.",
+        "text_hi": "आरव मीरा को ख़ुद फ़ैसला करने देता है। मीरा बताती है कि वह अभी घर नहीं लौटना चाहती। कबीर उसे जगह देता है। तीनों अलग होते हैं, लेकिन इस बार बिना झूठ बोले।"
+      }
+    },
+    "ending_together": {
+      "mood": "ending-home",
+      "ending": {
+        "name": "Teeno Saath",
+        "name_hi": "तीनों साथ",
+        "text": "Aarav, Kabir aur Meera milkar recording ka poora sach saamne rakhte hain. Unke beech ke raaz khulte hain, aur teeno milkar agla kadam tay karte hain. Yeh hopeful ending hai, lekin trust ko phir se banana padega.",
+        "text_hi": "आरव, कबीर और मीरा मिलकर रिकॉर्डिंग का पूरा सच सामने रखते हैं। उनके बीच के राज़ खुलते हैं और तीनों मिलकर अगला क़दम तय करते हैं। यह उम्मीद भरा अंत है, लेकिन भरोसा फिर से बनाना पड़ेगा।"
+      }
+    },
+    "ending_incomplete_trust": {
+      "mood": "ending-sad",
+      "ending": {
+        "name": "Adhoora Bharosa",
+        "name_hi": "अधूरा भरोसा",
+        "text": "Meera chali jaati hai. Jaane se pehle woh kehti hai: \"Tum mujhe dhoondh toh laaye… par meri baat sunne mein der kar di.\" Aarav ke phone par 11:47 ka ek aur message aata hai: \"Agli baar, pehle sunna.\"",
+        "text_hi": "मीरा चली जाती है। जाने से पहले वह कहती है: \"तुम मुझे ढूँढ़ तो लाए… पर मेरी बात सुनने में देर कर दी।\" आरव के फ़ोन पर 11:47 का एक और संदेश आता है: \"अगली बार, पहले सुनना।\""
+      }
+    }
+  },
+  "endingRules": [
+    { "choice": "*", "if": { "kabirTrust": { "lte": -1 } }, "ending": "ending_incomplete_trust" },
+    { "choice": "*", "if": { "meeraTrust": { "lte": -1 } }, "ending": "ending_incomplete_trust" },
+    { "choice": "*", "if": { "fileToPolice": { "equals": true } }, "ending": "ending_incomplete_trust" },
+    { "choice": "A", "else": true, "ending": "ending_own_choice" },
+    { "choice": "B", "if": { "kabirTrust": { "gte": 1 }, "meeraTrust": { "gte": 1 } }, "ending": "ending_together" },
+    { "choice": "B", "else": true, "ending": "ending_incomplete_trust" }
+  ]
+}

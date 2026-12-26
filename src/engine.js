@@ -12,7 +12,9 @@ export function applyTagEffects(tags, effects = {}) {
   const nextTags = { ...tags };
   Object.entries(effects).forEach(([tag, amount]) => {
     if (Object.prototype.hasOwnProperty.call(nextTags, tag)) {
-      nextTags[tag] += amount;
+      nextTags[tag] = typeof nextTags[tag] === "number" && typeof amount === "number"
+        ? nextTags[tag] + amount
+        : amount;
     }
   });
   return nextTags;
@@ -49,7 +51,7 @@ export function choose(story, sceneId, choiceIndex, currentTags = createInitialT
   if (scene.finalDecision) {
     const choiceLetter = choice.choice || (choiceIndex === 0 ? "A" : "B");
     const rule = story.endingRules.find((candidate) =>
-      candidate.choice === choiceLetter &&
+      (candidate.choice === choiceLetter || candidate.choice === "*") &&
       (candidate.else === true || conditionMatches(tags, candidate.if))
     );
     if (!rule || !getScene(story, rule.ending)?.ending) {
@@ -63,7 +65,8 @@ export function choose(story, sceneId, choiceIndex, currentTags = createInitialT
     };
   }
 
-  return enterScene(story, choice.next, tags);
+  const conditionalNext = choice.nextRules?.find((rule) => conditionMatches(tags, rule.if))?.next;
+  return enterScene(story, conditionalNext || choice.next, tags);
 }
 
 export function continueScene(story, sceneId, tags) {
