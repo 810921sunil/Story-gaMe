@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story Studio · Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="studio-page">
+  <main id="loginView" class="login-card">
+    <span class="studio-eyebrow">MIDNIGHT MARKET · STUDIO</span>
+    <h1>Admin sign in</h1>
+    <p>This admin page is protected by a local prototype password.</p>
+    <form id="loginForm">
+      <label>Password<input id="adminPassword" type="password" autocomplete="current-password" required></label>
+      <button class="studio-primary" type="submit">Unlock studio</button>
+      <p id="loginError" class="form-error" role="alert"></p>
+    </form>
+  </main>
+
+  <div id="studioView" class="studio-shell" hidden>
+    <aside class="studio-sidebar">
+      <a class="studio-brand" href="index.html"><span class="brand-mark">M</span><span>STORY<br><b>STUDIO</b></span></a>
+      <button class="nav-item active" data-panel="stories">Stories <span>01</span></button>
+      <button class="nav-item" data-panel="editor">Story editor</button>
+      <button class="nav-item" data-panel="map">Scene map</button>
+      <button class="nav-item" data-panel="test">Test play</button>
+      <button class="nav-item" data-panel="analytics">Analytics</button>
+      <div class="sidebar-bottom">
+        <a href="index.html">← Viewer site</a>
+        <button id="lockButton" class="quiet-button">Lock admin</button>
+      </div>
+    </aside>
+
+    <main class="studio-main">
+      <header class="studio-topbar">
+        <div><span class="studio-eyebrow">INTERACTIVE STORY BUILDER</span><h1 id="panelTitle">Stories</h1></div>
+        <div class="top-actions">
+          <span id="saveStatus" class="save-status">All changes saved</span>
+          <button id="undoButton" class="studio-quiet">↶ Undo</button>
+          <button id="exportButton" class="studio-quiet">Export JSON</button>
+          <label class="studio-quiet import-button">Import JSON<input id="importInput" type="file" accept="application/json,.json" hidden></label>
+        </div>
+      </header>
+
+      <section id="panel-stories" class="studio-panel">
+        <div class="section-heading"><div><span class="studio-eyebrow">YOUR LIBRARY</span><h2>Stories</h2></div><button id="createStory" class="studio-primary">＋ Create story</button></div>
+        <div id="storiesList" class="stories-grid"></div>
+      </section>
+
+      <section id="panel-editor" class="studio-panel" hidden>
+        <div class="editor-tabs">
+          <button class="editor-tab active" data-editor-tab="settings">Settings</button>
+          <button class="editor-tab" data-editor-tab="characters">Characters</button>
+          <button class="editor-tab" data-editor-tab="tags">Tags</button>
+          <button class="editor-tab" data-editor-tab="scenes">Scenes & options</button>
+        </div>
+        <div id="editorContent"></div>
+      </section>
+
+      <section id="panel-map" class="studio-panel" hidden>
+        <div class="section-heading"><div><span class="studio-eyebrow">STORY STRUCTURE</span><h2>Scene map</h2></div><button class="studio-primary" data-go-editor>＋ Add scene</button></div>
+        <div id="mapWarnings" class="validation-list"></div>
+        <div id="sceneMap" class="scene-map"></div>
+      </section>
+
+      <section id="panel-test" class="studio-panel" hidden>
+        <div class="section-heading"><div><span class="studio-eyebrow">PREVIEW</span><h2>Test play</h2></div><button id="resetTest" class="studio-quiet">↺ Restart test</button></div>
+        <div class="test-layout">
+          <div id="testPlayer" class="test-player"></div>
+          <aside class="test-controls"><h3>Live world tags</h3><div id="testTags"></div><h3>Jump to scene</h3><select id="testJump"></select></aside>
+        </div>
+      </section>
+
+      <section id="panel-analytics" class="studio-panel" hidden>
+        <div class="section-heading"><div><span class="studio-eyebrow">VIEWER ACTIVITY</span><h2>Analytics</h2></div></div>
+        <div id="analyticsSummary" class="summary-grid"></div>
+        <div class="analytics-columns"><section><h3>Views per scene</h3><div id="sceneAnalytics"></div></section><section><h3>Picks per option</h3><div id="optionAnalytics"></div></section></div>
+        <section class="analytics-drop"><h3>Drop-off points</h3><div id="dropAnalytics"></div></section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="confirmDialog" class="studio-dialog">
+    <form method="dialog"><h2 id="dialogTitle">Confirm</h2><p id="dialogMessage"></p><div class="dialog-actions"><button value="cancel" class="studio-quiet">Cancel</button><button id="dialogConfirm" value="confirm" class="studio-danger">Delete</button></div></form>
+  </dialog>
+  <script src="js/config.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/log.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

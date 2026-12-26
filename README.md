@@ -21,12 +21,18 @@ npm run preview
 
 The static production build is written to `dist/` and can be deployed to any static host.
 
+For GitHub Pages, the repository includes a workflow at `.github/workflows/deploy.yml`. In repository Settings → Pages, select **GitHub Actions** as the publishing source. The Vite base path is configured for the `Story-gaMe` repository.
+
 ## Folder structure
 
 ```text
 index.html
 package.json
+package-lock.json
 vite.config.js
+.github/
+  workflows/
+    deploy.yml
 src/
   App.jsx                  Story screens, language switch, typewriter, choices and ending gallery
   main.jsx                 React mount

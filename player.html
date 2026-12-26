@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Midnight Market</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="player-page">
+  <main id="player" class="story-player">
+    <div id="sceneBackdrop" class="scene-backdrop">
+      <video id="sceneVideo" playsinline muted></video>
+      <div id="cinematicScene" class="cinematic-scene" aria-hidden="true">
+        <div class="cinematic-sky"></div>
+        <div class="cinematic-city city-back"></div>
+        <div class="cinematic-city city-front"></div>
+        <div class="street-lights"></div>
+        <img id="mainCharacterImage" class="main-character-image" src="assets/main-character.png" alt="">
+        <div id="supportCharacter" class="support-character" aria-hidden="true">
+          <div class="support-head"></div>
+          <div class="support-body"></div>
+        </div>
+        <div class="cinematic-vignette"></div>
+      </div>
+    </div>
+
+    <header class="player-header">
+      <a class="back-link" href="index.html" aria-label="Go home">&larr;</a>
+      <span id="characterName" class="character-name"></span>
+      <button id="languageToggle" class="language-toggle" type="button" aria-label="Change language">हिंदी</button>
+    </header>
+
+    <section id="choiceOverlay" class="choice-overlay" hidden>
+      <p id="choiceQuestion" class="choice-question"></p>
+      <div id="choiceButtons" class="choice-buttons"></div>
+    </section>
+
+    <div id="rememberNote" class="remember-note" hidden>This will be remembered</div>
+  </main>
+
+  <script src="js/engine.js"></script>
+  <script src="js/log.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

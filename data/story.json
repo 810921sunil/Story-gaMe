@@ -1,0 +1,192 @@
+{
+  "world": {
+    "trust_A_B": 0,
+    "courage": 0,
+    "anger_C": 0,
+    "secret_revealed": false
+  },
+  "characters": [
+    {
+      "id": "maya",
+      "name": { "en": "Kabir", "hi": "कबीर" },
+      "image": "assets/main-character.png",
+      "start_scene": "m1"
+    },
+    {
+      "id": "arjun",
+      "name": { "en": "Arjun", "hi": "अरजुन" },
+      "start_scene": "b1"
+    },
+    {
+      "id": "leela",
+      "name": { "en": "Leela", "hi": "लीला" },
+      "start_scene": "l1"
+    }
+  ],
+  "scenes": {
+    "m1": {
+      "character": "maya",
+      "video": "videos/m1.mp4",
+      "caption": {
+        "en": "Maya finds the ledger that could expose the night market.",
+        "hi": "माया को वह बहीखाता मिलता है जो रात के बाज़ार का राज़ खोल सकता है।"
+      },
+      "major": true,
+      "choices": [
+        {
+          "label": {
+            "en": "Take it to Arjun. The truth is safer with friends.",
+            "hi": "इसे अरजुन को दो। सच दोस्तों के साथ ज़्यादा सुरक्षित है।"
+          },
+          "effects": { "trust_A_B": 2, "courage": 1, "secret_revealed": true },
+          "next": "m2"
+        },
+        {
+          "label": {
+            "en": "Hide it until I know who is watching.",
+            "hi": "इसे छिपा लो, जब तक मुझे पता नहीं चलता कौन देख रहा है।"
+          },
+          "effects": { "trust_A_B": -1, "anger_C": 1, "secret_revealed": false },
+          "next": "m2"
+        }
+      ]
+    },
+    "m2": {
+      "character": "maya",
+      "video": "videos/m2.mp4",
+      "caption": {
+        "en": "Maya reaches the old footbridge, where the city is already changing.",
+        "hi": "माया पुराने पुल पर पहुँचती है, जहाँ शहर पहले से बदल रहा है।"
+      },
+      "choices": [
+        {
+          "label": { "en": "Send the first warning.", "hi": "पहला चेतावनी संदेश भेजो।" },
+          "effects": { "courage": 1 },
+          "next": "b1"
+        },
+        {
+          "label": { "en": "Wait and watch from the shadows.", "hi": "छाया में इंतज़ार करो और देखते रहो।" },
+          "effects": { "anger_C": 1 },
+          "next": "b1"
+        }
+      ]
+    },
+    "b1": {
+      "character": "arjun",
+      "video": "videos/b1.mp4",
+      "caption": {
+        "en": "Arjun holds Maya's message and sees the city clock ticking.",
+        "hi": "अरजुन माया का संदेश हाथ में लिए शहर की घड़ी टिकते देखता है।"
+      },
+      "major": true,
+      "choices": [
+        {
+          "label": {
+            "en": "Sound the alarm and bring everyone into the light.",
+            "hi": "अलार्म बजाओ और सबको रोशनी में ले आओ।"
+          },
+          "effects": { "courage": 2, "secret_revealed": true },
+          "next": "b2_report"
+        },
+        {
+          "label": {
+            "en": "Protect the market quietly, one person at a time.",
+            "hi": "बाज़ार की रक्षा धीरे-धीरे, एक-एक व्यक्ति करके करो।"
+          },
+          "effects": { "trust_A_B": 2, "anger_C": -1 },
+          "next": "b2_hide"
+        }
+      ]
+    },
+    "b2_report": {
+      "character": "arjun",
+      "video": "videos/b2-report.mp4",
+      "caption": { "en": "The alarm carries across the rooftops.", "hi": "अलार्म की आवाज़ छतों के पार फैल जाती है।" },
+      "choices": [],
+      "next_rules": [
+        { "if": { "courage": { "gte": 3 } }, "next": "l1" },
+        { "else": true, "next": "l1" }
+      ]
+    },
+    "b2_hide": {
+      "character": "arjun",
+      "video": "videos/b2-hide.mp4",
+      "caption": { "en": "Arjun moves through the market behind shuttered doors.", "hi": "अरजुन बंद दुकानों के पीछे से बाज़ार में आगे बढ़ता है।" },
+      "choices": [],
+      "next_rules": [
+        { "if": { "trust_A_B": { "gte": 1 } }, "next": "l1" },
+        { "else": true, "next": "l1" }
+      ]
+    },
+    "l1": {
+      "character": "leela",
+      "video": "videos/l1.mp4",
+      "caption": { "en": "Leela arrives to decide whether the night market has a future.", "hi": "लीला यह तय करने आती है कि रात के बाज़ार का भविष्य है या नहीं।" },
+      "choices": [],
+      "next_rules": [
+        { "if": { "secret_revealed": true }, "next": "l2_open" },
+        { "else": true, "next": "l2_quiet" }
+      ]
+    },
+    "l2_open": {
+      "character": "leela",
+      "video": "videos/l2-open.mp4",
+      "caption": { "en": "Leela speaks before the crowd, holding nothing back.", "hi": "लीला भीड़ के सामने सब सच कहती है।" },
+      "choices": [],
+      "next_rules": [
+        { "if": { "courage": { "gte": 3 } }, "next": "ending_together" },
+        { "if": { "trust_A_B": { "gte": 2 } }, "next": "ending_new_dawn" },
+        { "else": true, "next": "ending_silence" }
+      ]
+    },
+    "l2_quiet": {
+      "character": "leela",
+      "video": "videos/l2-quiet.mp4",
+      "caption": { "en": "Leela closes the shutters and waits for the morning.", "hi": "लीला दुकानों के शटर बंद करती है और सुबह का इंतज़ार करती है।" },
+      "choices": [],
+      "next_rules": [
+        { "if": { "trust_A_B": { "gte": 1 } }, "next": "ending_new_dawn" },
+        { "else": true, "next": "ending_silence" }
+      ]
+    },
+    "ending_together": {
+      "character": "leela",
+      "video": "videos/end-together.mp4",
+      "caption": { "en": "The three friends stand together as the first shops open.", "hi": "पहली दुकान खुलते ही तीनों दोस्त साथ खड़े होते हैं।" },
+      "choices": [],
+      "ending": {
+        "title": { "en": "Together in the Light", "hi": "रोशनी में साथ" },
+        "text": {
+          "en": "Maya, Arjun, and Leela turn the market's secret into a promise shared by everyone.",
+          "hi": "माया, अरजुन और लीला बाज़ार के राज़ को सबका साझा वादा बना देते हैं।"
+        }
+      }
+    },
+    "ending_new_dawn": {
+      "character": "maya",
+      "video": "videos/end-dawn.mp4",
+      "caption": { "en": "A cautious new morning begins over the market.", "hi": "बाज़ार के ऊपर सावधानी से भरी एक नई सुबह शुरू होती है।" },
+      "choices": [],
+      "ending": {
+        "title": { "en": "A Cautious Dawn", "hi": "सावधानी भरी सुबह" },
+        "text": {
+          "en": "The market survives because enough trust remains to begin rebuilding.",
+          "hi": "बाज़ार बच जाता है, क्योंकि दोबारा निर्माण की शुरुआत करने जितना भरोसा बाकी है।"
+        }
+      }
+    },
+    "ending_silence": {
+      "character": "arjun",
+      "video": "videos/end-silence.mp4",
+      "caption": { "en": "The shutters stay down, and the secret remains.", "hi": "शटर बंद रहते हैं, और राज़ अब भी सील रहता है।" },
+      "choices": [],
+      "ending": {
+        "title": { "en": "The Silent Market", "hi": "खामोश बाज़ार" },
+        "text": {
+          "en": "The danger passes for now, but friendship pays a heavier price.",
+          "hi": "खतरा फिलहाल टल जाता है, लेकिन दोस्ती को भारी कीमत चुकानी पड़ती है।"
+        }
+      }
+    }
+  }
+}

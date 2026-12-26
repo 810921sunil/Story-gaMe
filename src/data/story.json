@@ -1,0 +1,210 @@
+{
+  "title": "11:47",
+  "start": "scene1",
+  "characters": [
+    { "id": "dev", "name": "Dev", "name_hi": "देव", "role": "main character" },
+    { "id": "rohan", "name": "Rohan", "name_hi": "रोहन", "role": "Dev's best friend, missing for a year" },
+    { "id": "naina", "name": "Naina", "name_hi": "नैना", "role": "Rohan's sister" },
+    { "id": "sameer", "name": "Sameer", "name_hi": "समीर", "role": "Rohan's former boss" },
+    { "id": "rathore", "name": "Inspector Rathore", "name_hi": "इंस्पेक्टर राठौड़", "role": "Inspector who closed the case" }
+  ],
+  "tags": [
+    { "id": "bharosa", "name": "Bharosa", "name_hi": "भरोसा", "start": 0 },
+    { "id": "sach", "name": "Sach", "name_hi": "सच", "start": 0 },
+    { "id": "khatra", "name": "Khatra", "name_hi": "खतरा", "start": 0 }
+  ],
+  "scenes": {
+    "scene1": {
+      "part": 1,
+      "title": "Raat 11:47",
+      "title_hi": "रात 11:47",
+      "mood": "rain",
+      "speaker": "Dev",
+      "text": "Baarish ho rahi hai. Dev sofe par so gaya hai. Table par ek purani photo hai: do dost, ek pul, ek toota scooter. Phone bajta hai. Screen par naam: Rohan.\n\nDev ka haath kaanpta hai. Ek saal pehle isi waqt yeh naam aaya tha, aur Dev ne phone ulta rakh diya tha.\n\nAwaaz: \"Dev... darwaza mat kholna. Jo bahar hai, woh main nahi hoon.\"\n\nTabhi teen baar dastak hoti hai.",
+      "text_hi": "बारिश हो रही है। देव सोफ़े पर सो गया है। मेज़ पर एक पुरानी तस्वीर है: दो दोस्त, एक पुल, एक टूटा हुआ स्कूटर। फ़ोन बजता है। स्क्रीन पर नाम है: रोहन।\n\nदेव का हाथ काँपता है। एक साल पहले इसी वक़्त यह नाम आया था, और देव ने फ़ोन उल्टा रख दिया था।\n\nआवाज़: \"देव... दरवाज़ा मत खोलना। जो बाहर है, वह मैं नहीं हूँ।\"\n\nतभी दरवाज़े पर तीन बार दस्तक होती है।",
+      "choices": [
+        { "label": "Tum ho kahan? Pehle yeh batao.", "label_hi": "तुम हो कहाँ? पहले यह बताओ।", "next": "scene2a", "effects": {} },
+        { "label": "Kaun hai darwaze par?", "label_hi": "दरवाज़े पर कौन है?", "next": "scene2b", "effects": {} }
+      ]
+    },
+    "scene2a": {
+      "part": 1,
+      "title": "Phone",
+      "title_hi": "फ़ोन",
+      "mood": "call",
+      "speaker": "Rohan",
+      "text": "Awaaz: \"Jis raat main gaya, tumne meri call nahi uthayi thi. Ab uthayi hai toh suno. Meri almari Naina ke paas hai. Usme sab hai.\"\n\nDastak ruk jaati hai. Call kat jaati hai. Call log khaali hai.",
+      "text_hi": "आवाज़: \"जिस रात मैं गया, तुमने मेरी कॉल नहीं उठाई थी। अब उठाई है तो सुनो। मेरी अलमारी नैना के पास है। उसमें सब कुछ है।\"\n\nदस्तक रुक जाती है। कॉल कट जाती है। कॉल लॉग खाली है।",
+      "choices": [
+        { "label": "Dev: \"Main sun raha hoon, Rohan. Is baar chhodunga nahi.\"", "label_hi": "देव: \"मैं सुन रहा हूँ, रोहन। इस बार पीछे नहीं हटूँगा।\"", "next": "scene3", "effects": { "bharosa": 1 } },
+        { "label": "Dev: \"Yeh koi ghatiya mazaak hai.\" Aur number ki shikayat karta hai.", "label_hi": "देव: \"यह कोई घटिया मज़ाक है।\" वह नंबर की शिकायत करता है।", "next": "scene3", "effects": { "khatra": 1 } }
+      ]
+    },
+    "scene2b": {
+      "part": 1,
+      "title": "Darwaza",
+      "title_hi": "दरवाज़ा",
+      "mood": "door",
+      "speaker": "Rohan",
+      "text": "Bahar se: \"Yaar, thand lag rahi hai. Phone wale par bharosa mat karna.\"\n\nAwaaz bilkul Rohan ki hai.",
+      "text_hi": "बाहर से आवाज़ आती है: \"यार, ठंड लग रही है। फ़ोन पर जो है, उस पर भरोसा मत करना।\"\n\nआवाज़ बिल्कुल रोहन जैसी है।",
+      "choices": [
+        { "label": "Dev darwaza kholta hai. Bahar koi nahi, bas ek bheegi pen drive.", "label_hi": "देव दरवाज़ा खोलता है। बाहर कोई नहीं, बस एक भीगी हुई पेन ड्राइव है।", "next": "scene3", "effects": { "sach": 1, "khatra": 1 } },
+        { "label": "\"Agar tum Rohan ho, toh hamara secret batao.\" Lambi khamoshi, phir bhaagte kadam.", "label_hi": "\"अगर तुम रोहन हो, तो हमारा राज़ बताओ।\" लंबी ख़ामोशी, फिर भागते क़दमों की आवाज़।", "next": "scene3", "effects": { "sach": 1 } }
+      ]
+    },
+    "scene3": {
+      "part": 2,
+      "title": "Naina",
+      "title_hi": "नैना",
+      "mood": "naina",
+      "speaker": "Naina",
+      "text": "Subah darwaze par Rohan ki ghadi padi hai, 11:47 par ruki hui. Dev Naina ke ghar jaata hai. Deewar par laapata wale posters hain.\n\nNaina: \"Ek saal mein ek baar nahi aaye. Aaj kyun?\"",
+      "text_hi": "सुबह दरवाज़े पर रोहन की घड़ी पड़ी है, जो 11:47 पर रुकी हुई है। देव नैना के घर जाता है। दीवार पर गुमशुदगी के पोस्टर लगे हैं।\n\nनैना: \"एक साल में एक बार भी नहीं आए। आज क्यों?\"",
+      "choices": [
+        { "label": "\"Kyunki us raat usne mujhe call kiya tha, aur maine uthaya nahi.\" ", "label_hi": "\"क्योंकि उस रात उसने मुझे कॉल किया था, और मैंने उठाया नहीं।\"", "next": "scene4", "effects": { "bharosa": 2 } },
+        { "label": "\"Bas yeh ghadi lautane aaya tha.\"", "label_hi": "\"बस यह घड़ी लौटाने आया था।\"", "next": "scene4", "effects": { "bharosa": -1 } }
+      ]
+    },
+    "scene4": {
+      "part": 2,
+      "title": "Almari",
+      "title_hi": "अलमारी",
+      "mood": "bedroom",
+      "speaker": "Dev",
+      "text": "Rohan ke kamre mein ek band almari hai. Code chaar ankon ka hai. Dev ko yaad aata hai: 1147, woh waqt jab dono ne pul par dosti ki kasam khayi thi.\n\nAndar ek diary hai: \"Sameer sir awaazein chura rahe hain. Maa-baap ko bachchon ki nakli awaaz mein phone jaata hai.\"",
+      "text_hi": "रोहन के कमरे में एक बंद अलमारी है। कोड चार अंकों का है। देव को याद आता है: 1147, वह वक़्त जब दोनों ने पुल पर दोस्ती की क़सम खाई थी।\n\nअंदर एक डायरी है: \"समीर सर आवाज़ें चुरा रहे हैं। माँ-बाप को बच्चों की नक़ली आवाज़ में फ़ोन किया जाता है।\"",
+      "choices": [
+        { "label": "Diary Naina ko padhne dena.", "label_hi": "नैना को डायरी पढ़ने देना।", "next": "scene5", "effects": { "bharosa": 1, "sach": 1 } },
+        { "label": "Diary chupke se jeb mein rakhna, taaki Naina khatre mein na pade.", "label_hi": "डायरी चुपके से जेब में रखना, ताकि नैना ख़तरे में न पड़े।", "next": "scene5", "effects": { "bharosa": -2, "sach": 1 } }
+      ]
+    },
+    "scene5": {
+      "part": 2,
+      "title": "Flashback",
+      "title_hi": "बीता हुआ कल",
+      "mood": "flashback",
+      "speaker": "Naina",
+      "text": "Ek saal pehle. Rohan baarish mein pul ke neeche khada hai, phone kaan par. Uske peeche gaadi ki lights. Dev ke ghar mein phone ulta pada bajta rehta hai.\n\nVartaman mein Dev ka phone bajta hai. Is baar naam hai Naina, jabki Naina saamne khadi hai.\n\nNakli Naina: \"Dev, mere saath jo khadi hai, woh main nahi hoon.\"",
+      "text_hi": "एक साल पहले। रोहन बारिश में पुल के नीचे खड़ा है, फ़ोन कान पर लगाए। उसके पीछे गाड़ी की लाइटें हैं। देव के घर में उल्टा रखा फ़ोन बजता रहता है।\n\nवर्तमान में देव का फ़ोन बजता है। इस बार नाम नैना का है, जबकि नैना सामने खड़ी है।\n\nनक़ली नैना: \"देव, मेरे साथ जो खड़ी है, वह मैं नहीं हूँ।\"",
+      "choices": [
+        { "label": "Saamne wali Naina se: \"Hamari pehli mulaqat kahan hui thi?\"", "label_hi": "सामने खड़ी नैना से: \"हमारी पहली मुलाक़ात कहाँ हुई थी?\"", "next": "scene6", "effects": { "sach": 1 } },
+        { "label": "Phone par: \"Sameer, main jaanta hoon yeh tum ho.\"", "label_hi": "फ़ोन पर: \"समीर, मैं जानता हूँ यह तुम हो।\"", "next": "scene6", "effects": { "khatra": 2 } }
+      ]
+    },
+    "scene6": {
+      "part": 2,
+      "title": "Police ya akele",
+      "title_hi": "पुलिस या अकेले",
+      "mood": "choice",
+      "speaker": "Dev",
+      "text": "Sameer ka message aata hai: \"Diary do, dost lo.\"\n\nSaath mein Rohan ki aaj ki photo. Woh zinda hai.",
+      "text_hi": "समीर का संदेश आता है: \"डायरी दो, दोस्त लो।\"\n\nसाथ में रोहन की आज की तस्वीर है। वह ज़िंदा है।",
+      "choices": [
+        { "label": "Inspector Rathore ke paas jaana.", "label_hi": "इंस्पेक्टर राठौड़ के पास जाना।", "next": "scene7a", "effects": {} },
+        { "label": "Akele purani factory jaana.", "label_hi": "अकेले पुरानी फ़ैक्टरी जाना।", "next": "scene7b", "effects": { "khatra": 2 } }
+      ]
+    },
+    "scene7a": {
+      "part": 2,
+      "title": "Rathore",
+      "title_hi": "राठौड़",
+      "mood": "police",
+      "speaker": "Inspector Rathore",
+      "entryEffects": { "sach": 1 },
+      "text": "Rathore: \"Awaaz ki nakal? Saboot dikhao, kahani nahi.\"\n\nPhir uska apna phone bajta hai, uski beti ki roti hui awaaz. Beti saath wale kamre mein homework kar rahi hai. Rathore maan jaata hai aur Dev ko wire pehnata hai.",
+      "text_hi": "राठौड़: \"आवाज़ की नकल? सबूत दिखाओ, कहानी नहीं।\"\n\nतभी उसका अपना फ़ोन बजता है—उसकी बेटी की रोने की आवाज़। बेटी पास वाले कमरे में बैठकर होमवर्क कर रही है। राठौड़ मान जाता है और देव को वायर पहनाता है।",
+      "next": "scene8"
+    },
+    "scene7b": {
+      "part": 2,
+      "title": "Factory",
+      "title_hi": "फ़ैक्टरी",
+      "mood": "factory",
+      "speaker": "Dev",
+      "entryEffects": { "sach": 1, "khatra": 1 },
+      "text": "Andheri factory mein darjanon speakers. Har ek se kisi apne ki awaaz aati hai. Ek se Dev ki maa bulati hai.\n\nDev ko ek control room milta hai aur woh recordings apne phone mein copy kar leta hai.",
+      "text_hi": "अँधेरी फ़ैक्टरी में दर्जनों स्पीकर हैं। हर एक से किसी अपने की आवाज़ आती है। एक स्पीकर से देव की माँ उसे बुलाती है।\n\nदेव को कंट्रोल रूम मिलता है और वह रिकॉर्डिंग अपने फ़ोन में कॉपी कर लेता है।",
+      "next": "scene8"
+    },
+    "scene8": {
+      "part": 3,
+      "title": "Aamna saamna",
+      "title_hi": "आमना-सामना",
+      "mood": "showdown",
+      "speaker": "Sameer",
+      "text": "Sameer kursi par baitha hai. Peeche Rohan bandha hai, kamzor par hosh mein.\n\nSameer (Rohan ki awaaz mein): \"Ek saal se tumhara dost yahin hai. Tumne phone uthaya hota toh kahani aur hoti.\"",
+      "text_hi": "समीर कुर्सी पर बैठा है। उसके पीछे रोहन बँधा है—कमज़ोर, लेकिन होश में।\n\nसमीर (रोहन की आवाज़ में): \"एक साल से तुम्हारा दोस्त यहीं है। तुमने फ़ोन उठाया होता तो कहानी कुछ और होती।\"",
+      "choices": [
+        { "label": "\"Haan, galti meri thi. Isliye aaj bhaagunga nahi.\"", "label_hi": "\"हाँ, ग़लती मेरी थी। इसलिए आज भागूँगा नहीं।\"", "next": "scene9", "effects": {} },
+        { "label": "\"Galti tumhari hai. Diary chahiye? Lo, jala raha hoon.\"", "label_hi": "\"ग़लती तुम्हारी है। डायरी चाहिए? लो, जला रहा हूँ।\"", "next": "scene9", "effects": { "sach": -2 } }
+      ]
+    },
+    "scene9": {
+      "part": 3,
+      "title": "Aakhri faisla",
+      "title_hi": "आख़िरी फ़ैसला",
+      "mood": "fire",
+      "speaker": "Dev",
+      "text": "Factory mein aag lag jaati hai. Ek taraf Rohan, doosri taraf server, jisme sab logon ke saboot hain.\n\nAbhi faisla karo.",
+      "text_hi": "फ़ैक्टरी में आग लग जाती है। एक तरफ़ रोहन है, दूसरी तरफ़ सर्वर, जिसमें सब लोगों के सबूत हैं।\n\nअब फ़ैसला करो।",
+      "finalDecision": true,
+      "choices": [
+        { "label": "\"Saboot jaaye bhaad mein, mera dost pehle.\"", "label_hi": "\"सबूत जाएँ भाड़ में, पहले मेरा दोस्त।\"", "choice": "A", "effects": {} },
+        { "label": "\"Rohan, thoda ruk. Yeh sab logon ka sach hai.\"", "label_hi": "\"रोहन, थोड़ा रुको। यह सब लोगों का सच है।\"", "choice": "B", "effects": {} }
+      ]
+    },
+    "ending_last_call": {
+      "mood": "ending",
+      "ending": {
+        "name": "Aakhri call",
+        "name_hi": "आख़िरी कॉल",
+        "text": "Dev server ke saath dhuein mein phans jaata hai. Rohan bach jaata hai. Ek saal baad 11:47 par Rohan ka phone bajta hai, naam hai Dev.",
+        "text_hi": "देव सर्वर के साथ धुएँ में फँस जाता है। रोहन बच जाता है। एक साल बाद 11:47 पर रोहन का फ़ोन बजता है, स्क्रीन पर नाम है देव।"
+      }
+    },
+    "ending_witness": {
+      "mood": "ending",
+      "ending": {
+        "name": "Gawahi",
+        "name_hi": "गवाही",
+        "text": "Dev server nikaal leta hai aur Rohan ko Rathore ke log bacha lete hain. Sameer jail jaata hai, par Rohan kehta hai, \"Tumne mujhe phir intezaar karwaya.\"",
+        "text_hi": "देव सर्वर निकाल लेता है और राठौड़ के लोग रोहन को बचा लेते हैं। समीर जेल जाता है, लेकिन रोहन कहता है, \"तुमने मुझे फिर इंतज़ार करवाया।\""
+      }
+    },
+    "ending_homecoming": {
+      "mood": "ending-home",
+      "ending": {
+        "name": "Ghar wapsi",
+        "name_hi": "घर वापसी",
+        "text": "Naina aag mein se hard disk le aati hai. Sameer pakda jaata hai. Teeno pul par chai peete hain. Ghadi phir chalne lagti hai.",
+        "text_hi": "नैना आग से हार्ड डिस्क निकाल लाती है। समीर पकड़ा जाता है। तीनों पुल पर चाय पीते हैं। घड़ी फिर चलने लगती है।"
+      }
+    },
+    "ending_unfinished_apology": {
+      "mood": "ending-sad",
+      "ending": {
+        "name": "Adhoori maafi",
+        "name_hi": "अधूरी माफ़ी",
+        "text": "Sameer pakda jaata hai aur Rohan bach jaata hai. Naina Dev se kehti hai, \"Tumne ab bhi mujhse chhupaya.\"",
+        "text_hi": "समीर पकड़ा जाता है और रोहन बच जाता है। नैना देव से कहती है, \"तुमने अब भी मुझसे छिपाया।\""
+      }
+    },
+    "ending_shadow": {
+      "mood": "ending-shadow",
+      "ending": {
+        "name": "Saaya",
+        "name_hi": "साया",
+        "text": "Rohan bach jaata hai, par saboot jal jaate hain. Raat 11:47 par Dev ko apni hi awaaz mein call aata hai. Part 2 yahin se.",
+        "text_hi": "रोहन बच जाता है, लेकिन सबूत जल जाते हैं। रात 11:47 पर देव को उसी की आवाज़ में कॉल आती है। भाग 2 यहीं से।"
+      }
+    }
+  },
+  "endingRules": [
+    { "choice": "B", "if": { "khatra": { "gte": 3 } }, "ending": "ending_last_call" },
+    { "choice": "B", "if": { "khatra": { "lte": 2 } }, "ending": "ending_witness" },
+    { "choice": "A", "if": { "sach": { "gte": 3 }, "bharosa": { "gte": 2 } }, "ending": "ending_homecoming" },
+    { "choice": "A", "if": { "sach": { "gte": 3 }, "bharosa": { "lte": 1 } }, "ending": "ending_unfinished_apology" },
+    { "choice": "A", "else": true, "ending": "ending_shadow" }
+  ]
+}

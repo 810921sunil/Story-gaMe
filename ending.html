@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story ending</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="ending-page">
+  <main class="ending-card">
+    <div class="story-kicker">Your ending</div>
+    <h1 id="endingTitle"></h1>
+    <p id="endingText"></p>
+    <a class="primary-button" href="ending.html?map=1">See which path you took</a>
+    <a class="secondary-button" href="index.html">Replay</a>
+  </main>
+  <main id="pathMap" class="path-card" hidden></main>
+
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    StoryUI.showEndingPage();
+  </script>
+</body>
+</html>
