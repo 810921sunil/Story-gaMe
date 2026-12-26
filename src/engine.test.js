@@ -5,6 +5,7 @@ import aakhriCall from "./data/aakhri-call.json" with { type: "json" };
 import room13 from "./data/room-13.json" with { type: "json" };
 import {
   CHOICE_SECONDS,
+  normalizeChoiceDuration,
   choose,
   continueScene,
   createInitialTags,
@@ -64,6 +65,10 @@ test("ordered final-decision rules resolve all five endings", () => {
 
 test("ending progress counts unique unlocked endings and the choice timer stays ten seconds", () => {
   assert.equal(CHOICE_SECONDS, 10);
+  assert.equal(normalizeChoiceDuration("30"), 30);
+  assert.equal(normalizeChoiceDuration("0"), 0);
+  assert.equal(normalizeChoiceDuration("11"), CHOICE_SECONDS);
+  assert.equal(normalizeChoiceDuration(null), CHOICE_SECONDS);
   assert.equal(getEndingProgress(story, ["ending_last_call", "ending_homecoming", "ending_last_call"]).unlocked, 2);
 });
 

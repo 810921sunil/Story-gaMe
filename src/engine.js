@@ -1,4 +1,11 @@
 export const CHOICE_SECONDS = 10;
+export const CHOICE_TIME_OPTIONS = [0, 5, 10, 15, 20, 30, 45, 60];
+
+export function normalizeChoiceDuration(value) {
+  if (value === null || value === "") return CHOICE_SECONDS;
+  const seconds = Number(value);
+  return CHOICE_TIME_OPTIONS.includes(seconds) ? seconds : CHOICE_SECONDS;
+}
 
 export function getScene(story, sceneId) {
   return story.scenes[sceneId] ?? null;

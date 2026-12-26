@@ -2,15 +2,24 @@ import { useEffect, useRef, useState } from "react";
 import rohanStory from "./data/story.json";
 import aakhriCallStory from "./data/aakhri-call.json";
 import room13Story from "./data/room-13.json";
-import { CHOICE_SECONDS, choose, conditionMatches, continueScene, createInitialTags, getEndingProgress, getScene } from "./engine.js";
+import { CHOICE_SECONDS, CHOICE_TIME_OPTIONS, choose, conditionMatches, continueScene, createInitialTags, getEndingProgress, getScene, normalizeChoiceDuration } from "./engine.js";
 
 const ENDINGS_KEY = "story-1147-unlocked-endings";
 const LANGUAGE_KEY = "story-1147-language";
 const MOTION_KEY = "story-1147-reduced-motion";
+const TIMER_KEY = "story-1147-choice-duration";
 const STORIES = [rohanStory, aakhriCallStory, room13Story];
 
 function endingStorageKey(storyId) {
   return storyId === "story-1147" ? ENDINGS_KEY : `${ENDINGS_KEY}-${storyId}`;
+}
+
+function readChoiceDuration() {
+  try {
+    return normalizeChoiceDuration(localStorage.getItem(TIMER_KEY));
+  } catch {
+    return CHOICE_SECONDS;
+  }
 }
 
 const COPY = {
@@ -22,6 +31,8 @@ const COPY = {
     continue: "Aage badho", decision: "AAPKA FAISLA", timer: "FAISLA KARNE KA WAQT",
     question: "Ab kya karoge?", subQuestion: "Jo bhi chuno, kuch badal jayega.",
     timeout: "WAQT KHATAM HUA TOH B: APNE AAP CHUNA JAYEGA", ending: "IS RAAT KA ANJAAM",
+    timeSetting: "WAQT CHUNO", noTimer: "KOI TIME LIMIT NAHI",
+    noTimerNote: "ARAAAM SE CHUNO — KOI OPTION APNE AAP NAHI CHUNEGA",
     memory: "Yeh faisla yaad rakha jayega.", endingCount: (count, total) => `${total} mein se ${count} ending mili`,
     replay: "Doosra raasta aazmao", footer: "HAR CHOICE EK NAYA ANJAAM",
     endingLabel: (number, total) => `ENDING ${number} / ${total}`,
@@ -48,6 +59,8 @@ const COPY = {
     continue: "आगे बढ़ें", decision: "आपका फ़ैसला", timer: "फ़ैसला करने का समय",
     question: "अब आप क्या करेंगे?", subQuestion: "आपका हर चुनाव कुछ बदल देगा।",
     timeout: "समय पूरा होने पर विकल्प B अपने-आप चुना जाएगा", ending: "इस रात का अंजाम",
+    timeSetting: "समय चुनें", noTimer: "कोई समय सीमा नहीं",
+    noTimerNote: "आराम से चुनें — कोई विकल्प अपने-आप नहीं चुना जाएगा",
     memory: "यह फ़ैसला याद रखा जाएगा।", endingCount: (count, total) => `${total} में से ${count} अंत ${count === 1 ? "मिला" : "मिले"}`,
     replay: "दूसरा रास्ता आज़माएँ", footer: "हर चुनाव एक नया अंजाम",
     endingLabel: (number, total) => `अंत ${number} / ${total}`,
@@ -82,6 +95,7 @@ export default function App() {
   const [activeStoryId, setActiveStoryId] = useState(null);
   const [sceneId, setSceneId] = useState(rohanStory.start);
   const [typedLength, setTypedLength] = useState(0);
+  const [choiceDuration, setChoiceDuration] = useState(readChoiceDuration);
   const [choiceTime, setChoiceTime] = useState(CHOICE_SECONDS);
   const [memoryNote, setMemoryNote] = useState(false);
   const [language, setLanguage] = useState(() => localStorage.getItem(LANGUAGE_KEY) || "hinglish");
@@ -93,6 +107,8 @@ export default function App() {
   const [ringDismissed, setRingDismissed] = useState(false);
   const timerRef = useRef(null);
   const memoryTimerRef = useRef(null);
+  const storyCopyRef = useRef(null);
+  const userScrolledStoryRef = useRef(false);
   const activeStory = STORIES.find((item) => item.id === activeStoryId) || null;
   const unlockedEndings = activeStory ? endingHistory[activeStory.id] || [] : [];
   const scene = activeStory ? getScene(activeStory, sceneId) : null;
@@ -130,11 +146,27 @@ export default function App() {
   }, [screen, sceneId, text.length, typingDone]);
 
   useEffect(() => {
+    if (screen !== "story") return;
+    userScrolledStoryRef.current = false;
+    if (storyCopyRef.current) storyCopyRef.current.scrollTop = 0;
+  }, [screen, sceneId]);
+
+  useEffect(() => {
+    const storyCopy = storyCopyRef.current;
+    if (screen !== "story" || !storyCopy || userScrolledStoryRef.current) return;
+    storyCopy.scrollTop = storyCopy.scrollHeight;
+  }, [screen, sceneId, typedLength]);
+
+  useEffect(() => {
     if (screen !== "choices") return undefined;
-    setChoiceTime(CHOICE_SECONDS);
+    if (choiceDuration === 0) {
+      setChoiceTime(0);
+      return undefined;
+    }
+    setChoiceTime(choiceDuration);
     const startedAt = Date.now();
     timerRef.current = window.setInterval(() => {
-      const remaining = Math.max(0, CHOICE_SECONDS - (Date.now() - startedAt) / 1000);
+      const remaining = Math.max(0, choiceDuration - (Date.now() - startedAt) / 1000);
       setChoiceTime(remaining);
       if (remaining <= 0) {
         window.clearInterval(timerRef.current);
@@ -142,7 +174,7 @@ export default function App() {
       }
     }, 50);
     return () => window.clearInterval(timerRef.current);
-  }, [screen, sceneId, activeStoryId]);
+  }, [screen, sceneId, activeStoryId, choiceDuration]);
 
   useEffect(() => {
     if (activeStory) {
@@ -159,9 +191,17 @@ export default function App() {
     localStorage.setItem(MOTION_KEY, String(reduceMotion));
   }, [reduceMotion]);
 
+  useEffect(() => {
+    localStorage.setItem(TIMER_KEY, String(choiceDuration));
+  }, [choiceDuration]);
+
   function toggleLanguage() {
     setLanguage((current) => current === "hi" ? "hinglish" : "hi");
-    if (screen === "story") setTypedLength(0);
+    if (screen === "story") {
+      userScrolledStoryRef.current = false;
+      if (storyCopyRef.current) storyCopyRef.current.scrollTop = 0;
+      setTypedLength(0);
+    }
   }
 
   function toggleMotion() {
@@ -285,6 +325,20 @@ export default function App() {
             <h1 id="library-title">{copy.chooseTitle}</h1>
             <p>{copy.chooseSubtitle}</p>
           </div>
+          <label className="timer-setting library-timer-setting">
+            <span>{copy.timeSetting}</span>
+            <select
+              aria-label={copy.timeSetting}
+              value={choiceDuration}
+              onChange={(event) => setChoiceDuration(normalizeChoiceDuration(event.target.value))}
+            >
+              {CHOICE_TIME_OPTIONS.map((seconds) => (
+                <option key={seconds} value={seconds}>
+                  {seconds === 0 ? copy.noTimer : `${seconds}${language === "hi" ? " सेकंड" : "s"}`}
+                </option>
+              ))}
+            </select>
+          </label>
           <div className="story-card-list">
             {STORIES.map((item, index) => (
               <button className="story-card" key={item.id} onClick={() => selectStory(item.id)}>
@@ -348,9 +402,19 @@ export default function App() {
             <div className="phone-light"><span>{activeStory?.callerName?.toUpperCase()}</span><b>☎</b></div>
             <div className="scene-shade" />
           </div>
-          <div className="story-copy" role="button" tabIndex={0} onKeyDown={(event) => {
-            if (event.key === "Enter" || event.key === " ") revealChoices();
-          }}>
+          <div
+            className="story-copy"
+            ref={storyCopyRef}
+            role="button"
+            tabIndex={0}
+            onScroll={(event) => {
+              const element = event.currentTarget;
+              userScrolledStoryRef.current = element.scrollHeight - element.clientHeight - element.scrollTop > 48;
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") revealChoices();
+            }}
+          >
             <span className="scene-kicker">
               {language === "hi"
                 ? activeStory?.characters.find((character) => character.name === scene?.speaker)?.name_hi || scene?.speaker || copy.night
@@ -382,8 +446,29 @@ export default function App() {
           <div className="choice-backdrop" aria-hidden="true"><div className="door" /><div className="scene-shade" /></div>
           <div className="choice-content">
             <div className="choice-timer">
-              <div className="timer-label"><span>{copy.timer}</span><b>{Math.ceil(choiceTime)}s</b></div>
-              <div className="timer-track"><i style={{ transform: `scaleX(${choiceTime / CHOICE_SECONDS})` }} /></div>
+              <div className="timer-label">
+                <span>{copy.timer}</span>
+                <b>{choiceDuration > 0 ? `${Math.ceil(choiceTime)}s` : copy.noTimer}</b>
+              </div>
+              <label className="timer-setting">
+                <span>{copy.timeSetting}</span>
+                <select
+                  aria-label={copy.timeSetting}
+                  value={choiceDuration}
+                  onChange={(event) => setChoiceDuration(normalizeChoiceDuration(event.target.value))}
+                >
+                  {CHOICE_TIME_OPTIONS.map((seconds) => (
+                    <option key={seconds} value={seconds}>
+                      {seconds === 0 ? copy.noTimer : `${seconds}${language === "hi" ? " सेकंड" : "s"}`}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {choiceDuration > 0 && (
+                <div className="timer-track">
+                  <i style={{ transform: `scaleX(${choiceTime / choiceDuration})` }} />
+                </div>
+              )}
             </div>
             <h1>{copy.question}</h1>
             <p>{copy.subQuestion}</p>
@@ -404,7 +489,7 @@ export default function App() {
                 </button>
               ))}
             </div>
-            <span className="timeout-note">{copy.timeout}</span>
+            <span className="timeout-note">{choiceDuration > 0 ? copy.timeout : copy.noTimerNote}</span>
           </div>
         </section>
       )}

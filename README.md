@@ -51,7 +51,8 @@ src/
 - Start each story from its incoming call; supported phones also vibrate.
 - Switch between the original Hinglish dialogue and Hindi using the language button.
 - Scene text types in and can be tapped to reveal instantly.
-- Decisions show each story's tags. Choices remain for 10 seconds; if time runs out, option B is selected.
+- Decisions show each story's tags. Set a choice timer from 5 to 60 seconds in the story picker or choice screen, or turn it off; option B is selected when an active timer runs out.
+- Long scene text scrolls inside the story screen, following the typewriter reveal unless the reader scrolls back to review it.
 - The police and factory scenes continue automatically after their narration; their entry effects update tags once.
 - The last choice selects an ending by the ordered rules in that story's JSON data.
 - Discovered endings persist separately for each story in browser storage.
